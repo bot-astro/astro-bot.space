@@ -134,6 +134,9 @@
     "ai_assistants": {
       "title": "AI assistants",
       "description": "Connect Astro to Claude, ChatGPT, Cursor, VS Code and other AI assistants and manage your server settings by chatting"
+    },
+    "authorize": {
+      "title": "Authorize app"
     }
   },
   "home": {
@@ -987,6 +990,21 @@
     "disconnect_error": "Couldn't disconnect the app, please try again later",
     "none": "No connected apps",
     "none_description": "When you connect an AI assistant to Astro, it will show up here"
+  },
+  "authorize": {
+    "title": "Authorize {name}?",
+    "subtitle": "This app wants to access your Astro account",
+    "client_from": "App from {host}",
+    "write_description": "It asks to read and change the settings of the servers you manage, like you can in the dashboard.",
+    "read_description": "It will be able to read the settings of the servers you manage, but not change them.",
+    "access_write": "Read and change settings",
+    "access_read": "Read settings only",
+    "trust_warning": "Only continue if you started this from an app you trust. You can disconnect it at any time from Connected apps.",
+    "allow": "Allow",
+    "deny": "Deny",
+    "not_found": "This authorization request is not valid or has expired, start again from your AI assistant.",
+    "other_account": "This authorization request was started with another Discord account, start again from your AI assistant.",
+    "answer_error": "Something went wrong, please try again"
   },
   "ai_assistants": {
     "title": "AI assistants",
