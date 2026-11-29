@@ -351,7 +351,6 @@
   },
   "ask_ai": {
     "copied": "프롬프트를 복사했어요. AI 어시스턴트에 붙여넣으세요",
-    "more_options": "더 많은 옵션",
     "copy": {
       "title": "프롬프트 복사",
       "description": "아무 AI 어시스턴트에 붙여넣으세요"

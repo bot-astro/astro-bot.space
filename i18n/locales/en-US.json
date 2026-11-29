@@ -351,7 +351,6 @@
   },
   "ask_ai": {
     "copied": "Prompt copied, paste it into your AI assistant",
-    "more_options": "More options",
     "copy": {
       "title": "Copy prompt",
       "description": "Paste it into any AI assistant"

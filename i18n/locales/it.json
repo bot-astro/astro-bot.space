@@ -351,7 +351,6 @@
   },
   "ask_ai": {
     "copied": "Prompt copiato, incollalo nel tuo assistente AI",
-    "more_options": "Altre opzioni",
     "copy": {
       "title": "Copia prompt",
       "description": "Incollalo in qualsiasi assistente AI"
