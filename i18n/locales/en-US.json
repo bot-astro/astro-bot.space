@@ -165,7 +165,6 @@
     "hero": {
       "open_dashboard": "Open Dashboard",
       "set_up_with_ai": "Set up with AI",
-      "ai_prompt": "I want to set up Astro, a Discord bot for temporary voice channels, on my Discord server. Read https://astro-bot.space/guides/ai-agents, help me connect Astro to you if it isn't yet, then set it up with me step by step.",
       "servers": "{count} servers trust Astro",
       "open_source": "100% open source"
     },
@@ -350,6 +349,8 @@
     }
   },
   "ask_ai": {
+    "label": "Ask AI",
+    "prompt": "I want to set up Astro, a Discord bot for temporary voice channels, on my Discord server. Read https://astro-bot.space/guides/ai-agents, help me connect Astro to you if it isn't yet, then set it up with me step by step.",
     "copied": "Prompt copied, paste it into your AI assistant",
     "copy": {
       "title": "Copy prompt",

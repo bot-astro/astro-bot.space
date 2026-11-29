@@ -165,7 +165,6 @@
     "hero": {
       "open_dashboard": "Abrir panel",
       "set_up_with_ai": "Configurar con IA",
-      "ai_prompt": "Quiero configurar Astro, un bot de Discord para canales de voz temporales, en mi servidor de Discord. Lee https://astro-bot.space/guides/ai-agents, ayúdame a conectar Astro contigo si aún no lo está y luego configúralo conmigo paso a paso.",
       "servers": "{count} servidores confían en Astro",
       "open_source": "100 % código abierto"
     },
@@ -350,6 +349,8 @@
     }
   },
   "ask_ai": {
+    "label": "Preguntar a la IA",
+    "prompt": "Quiero configurar Astro, un bot de Discord para canales de voz temporales, en mi servidor de Discord. Lee https://astro-bot.space/guides/ai-agents, ayúdame a conectar Astro contigo si aún no lo está y luego configúralo conmigo paso a paso.",
     "copied": "Prompt copiado, pégalo en tu asistente de IA",
     "copy": {
       "title": "Copiar prompt",

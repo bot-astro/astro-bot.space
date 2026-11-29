@@ -165,7 +165,6 @@
     "hero": {
       "open_dashboard": "Dashboard öffnen",
       "set_up_with_ai": "Mit KI einrichten",
-      "ai_prompt": "Ich möchte Astro, einen Discord-Bot für temporäre Sprachkanäle, auf meinem Discord-Server einrichten. Lies https://astro-bot.space/guides/ai-agents, hilf mir, Astro mit dir zu verbinden, falls das noch nicht passiert ist, und richte es dann Schritt für Schritt mit mir ein.",
       "servers": "{count} Server vertrauen Astro",
       "open_source": "100 % Open Source"
     },
@@ -350,6 +349,8 @@
     }
   },
   "ask_ai": {
+    "label": "KI fragen",
+    "prompt": "Ich möchte Astro, einen Discord-Bot für temporäre Sprachkanäle, auf meinem Discord-Server einrichten. Lies https://astro-bot.space/guides/ai-agents, hilf mir, Astro mit dir zu verbinden, falls das noch nicht passiert ist, und richte es dann Schritt für Schritt mit mir ein.",
     "copied": "Prompt kopiert, füge ihn in deinen KI-Assistenten ein",
     "copy": {
       "title": "Prompt kopieren",

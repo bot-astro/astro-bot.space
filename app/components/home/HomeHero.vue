@@ -138,7 +138,8 @@ onUnmounted(() => {
         </ButtonStandout>
         <AskAiButton
           class="w-full text-lg sm:w-auto"
-          :prompt="$t('home.hero.ai_prompt')"
+          align="center"
+          :prompt="$t('ask_ai.prompt')"
           :label="$t('home.hero.set_up_with_ai')"
         />
       </div>

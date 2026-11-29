@@ -165,7 +165,6 @@
     "hero": {
       "open_dashboard": "Buka Dashboard",
       "set_up_with_ai": "Atur dengan AI",
-      "ai_prompt": "Aku mau mengatur Astro, bot Discord untuk channel suara sementara, di server Discord-ku. Baca https://astro-bot.space/guides/ai-agents, bantu aku menghubungkan Astro denganmu kalau belum terhubung, lalu atur bersamaku langkah demi langkah.",
       "servers": "{count} server mempercayai Astro",
       "open_source": "100% open source"
     },
@@ -350,6 +349,8 @@
     }
   },
   "ask_ai": {
+    "label": "Tanya AI",
+    "prompt": "Aku mau mengatur Astro, bot Discord untuk channel suara sementara, di server Discord-ku. Baca https://astro-bot.space/guides/ai-agents, bantu aku menghubungkan Astro denganmu kalau belum terhubung, lalu atur bersamaku langkah demi langkah.",
     "copied": "Prompt disalin, tempel di asisten AI-mu",
     "copy": {
       "title": "Salin prompt",

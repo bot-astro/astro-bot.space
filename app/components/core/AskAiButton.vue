@@ -3,11 +3,15 @@ import type { HTMLAttributes } from 'vue'
 import { ArrowUpRight, ChevronDown, Copy, MessageCircle } from 'lucide-vue-next'
 import { useToast } from '~/components/ui/toast'
 
-const props = defineProps<{
-  prompt: string
-  label: string
-  class?: HTMLAttributes['class']
-}>()
+const props = withDefaults(
+  defineProps<{
+    prompt: string
+    label: string
+    align?: 'start' | 'center' | 'end'
+    class?: HTMLAttributes['class']
+  }>(),
+  { align: 'end', class: undefined },
+)
 
 const { copy } = useClipboard({ legacy: true })
 const { toast } = useToast()
@@ -18,27 +22,37 @@ const copy_prompt = async () => {
   toast({ description: t('ask_ai.copied') })
 }
 
-const open_in = (url: string) =>
-  window.open(
-    `${url}${encodeURIComponent(props.prompt)}`,
-    '_blank',
-    'noopener,noreferrer',
-  )
+const ai_links = computed(() => {
+  const q = encodeURIComponent(props.prompt)
+  return [
+    { key: 'claude', url: `https://claude.ai/new?q=${q}` },
+    { key: 'chatgpt', url: `https://chatgpt.com/?hints=search&q=${q}` },
+  ]
+})
 </script>
 
 <template>
-  <DropdownMenu>
+  <DropdownMenu :modal="false">
     <DropdownMenuTrigger
       :class="
-        cn('button-secondary justify-center gap-2 px-4 py-2', props.class)
+        cn(
+          'group button-secondary justify-center gap-2 px-4 py-2 focus-visible:ring-2 focus-visible:ring-foreground-link focus-visible:outline-none',
+          props.class,
+        )
       "
     >
       {{ label }}
-      <ChevronDown class="size-[1em]" />
+      <ChevronDown
+        class="size-[1em] shrink-0 transition-transform duration-150 group-data-[state=open]:rotate-180"
+      />
     </DropdownMenuTrigger>
 
-    <DropdownMenuContent align="end" class="w-64">
-      <DropdownMenuItem class="items-start gap-3" @click="copy_prompt">
+    <DropdownMenuContent
+      :align="align"
+      :collision-padding="12"
+      class="w-(--radix-dropdown-menu-trigger-width) max-w-[calc(100vw-1.5rem)] min-w-64 p-1"
+    >
+      <DropdownMenuItem class="items-start gap-3" @select="copy_prompt">
         <Copy class="mt-0.5 size-4 shrink-0" />
         <div class="flex flex-col">
           <span>{{ $t('ask_ai.copy.title') }}</span>
@@ -48,34 +62,23 @@ const open_in = (url: string) =>
         </div>
       </DropdownMenuItem>
       <DropdownMenuItem
+        v-for="link in ai_links"
+        :key="link.key"
+        as-child
         class="items-start gap-3"
-        @click="open_in('https://claude.ai/new?q=')"
       >
-        <MessageCircle class="mt-0.5 size-4 shrink-0" />
-        <div class="flex flex-col">
-          <span class="flex items-center gap-1">
-            {{ $t('ask_ai.claude.title') }}
-            <ArrowUpRight class="size-3" />
-          </span>
-          <span class="text-xs text-foreground-secondary">
-            {{ $t('ask_ai.claude.description') }}
-          </span>
-        </div>
-      </DropdownMenuItem>
-      <DropdownMenuItem
-        class="items-start gap-3"
-        @click="open_in('https://chatgpt.com/?hints=search&q=')"
-      >
-        <MessageCircle class="mt-0.5 size-4 shrink-0" />
-        <div class="flex flex-col">
-          <span class="flex items-center gap-1">
-            {{ $t('ask_ai.chatgpt.title') }}
-            <ArrowUpRight class="size-3" />
-          </span>
-          <span class="text-xs text-foreground-secondary">
-            {{ $t('ask_ai.chatgpt.description') }}
-          </span>
-        </div>
+        <a :href="link.url" target="_blank" rel="noopener noreferrer">
+          <MessageCircle class="mt-0.5 size-4 shrink-0" />
+          <div class="flex flex-col">
+            <span class="flex items-center gap-1">
+              {{ $t(`ask_ai.${link.key}.title`) }}
+              <ArrowUpRight class="size-3" />
+            </span>
+            <span class="text-xs text-foreground-secondary">
+              {{ $t(`ask_ai.${link.key}.description`) }}
+            </span>
+          </div>
+        </a>
       </DropdownMenuItem>
     </DropdownMenuContent>
   </DropdownMenu>

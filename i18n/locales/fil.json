@@ -165,7 +165,6 @@
     "hero": {
       "open_dashboard": "Buksan ang Dashboard",
       "set_up_with_ai": "I-set up gamit ang AI",
-      "ai_prompt": "Gusto kong i-set up ang Astro, isang Discord bot para sa mga pansamantalang voice channel, sa Discord server ko. Basahin mo ang https://astro-bot.space/guides/ai-agents, tulungan mo akong ikonekta ang Astro sa iyo kung hindi pa ito nakakonekta, tapos i-set up natin ito nang hakbang-hakbang.",
       "servers": "{count} server ang nagtitiwala sa Astro",
       "open_source": "100% open source"
     },
@@ -350,6 +349,8 @@
     }
   },
   "ask_ai": {
+    "label": "Magtanong sa AI",
+    "prompt": "Gusto kong i-set up ang Astro, isang Discord bot para sa mga pansamantalang voice channel, sa Discord server ko. Basahin mo ang https://astro-bot.space/guides/ai-agents, tulungan mo akong ikonekta ang Astro sa iyo kung hindi pa ito nakakonekta, tapos i-set up natin ito nang hakbang-hakbang.",
     "copied": "Nakopya ang prompt, i-paste ito sa AI assistant mo",
     "copy": {
       "title": "Kopyahin ang prompt",

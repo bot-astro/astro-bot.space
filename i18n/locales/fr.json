@@ -165,7 +165,6 @@
     "hero": {
       "open_dashboard": "Ouvrir le tableau de bord",
       "set_up_with_ai": "Configurer avec l’IA",
-      "ai_prompt": "Je veux configurer Astro, un bot Discord pour les salons vocaux temporaires, sur mon serveur Discord. Lis https://astro-bot.space/guides/ai-agents, aide-moi à connecter Astro à toi si ce n’est pas encore fait, puis configure-le avec moi étape par étape.",
       "servers": "{count} serveurs font confiance à Astro",
       "open_source": "100 % open source"
     },
@@ -350,6 +349,8 @@
     }
   },
   "ask_ai": {
+    "label": "Demander à l’IA",
+    "prompt": "Je veux configurer Astro, un bot Discord pour les salons vocaux temporaires, sur mon serveur Discord. Lis https://astro-bot.space/guides/ai-agents, aide-moi à connecter Astro à toi si ce n’est pas encore fait, puis configure-le avec moi étape par étape.",
     "copied": "Prompt copié, colle-le dans ton assistant IA",
     "copy": {
       "title": "Copier le prompt",

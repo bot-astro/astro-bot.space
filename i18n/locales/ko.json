@@ -165,7 +165,6 @@
     "hero": {
       "open_dashboard": "대시보드 열기",
       "set_up_with_ai": "AI로 설정하기",
-      "ai_prompt": "내 Discord 서버에 임시 음성 채널용 Discord 봇인 Astro를 설정하고 싶어. https://astro-bot.space/guides/ai-agents 페이지를 읽고, 아직 연결되어 있지 않다면 Astro를 너와 연결하는 걸 도와준 다음, 나와 함께 단계별로 설정해 줘.",
       "servers": "{count}개의 서버가 Astro를 신뢰해요",
       "open_source": "100% 오픈 소스"
     },
@@ -350,6 +349,8 @@
     }
   },
   "ask_ai": {
+    "label": "AI에게 묻기",
+    "prompt": "내 Discord 서버에 임시 음성 채널용 Discord 봇인 Astro를 설정하고 싶어. https://astro-bot.space/guides/ai-agents 페이지를 읽고, 아직 연결되어 있지 않다면 Astro를 너와 연결하는 걸 도와준 다음, 나와 함께 단계별로 설정해 줘.",
     "copied": "프롬프트를 복사했어요. AI 어시스턴트에 붙여넣으세요",
     "copy": {
       "title": "프롬프트 복사",
