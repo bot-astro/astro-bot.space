@@ -11,6 +11,8 @@
     "logout": "로그아웃",
     "login": "로그인",
     "logged_in_as": "{username}(으)로 로그인됨",
+    "connected_apps": "연결된 앱",
+    "ai_assistants": "AI 어시스턴트",
     "articles": "아티클"
   },
   "footer": {
@@ -124,6 +126,17 @@
     "articles": {
       "title": "아티클",
       "description": "Astro Discord 봇과 임시 음성 채널에 관한 아티클: Discord 서버 관리자를 위한 사용법과 팁."
+    },
+    "connected_apps": {
+      "title": "연결된 앱",
+      "description": "Astro 설정에 접근할 수 있는 AI 어시스턴트를 확인하고 연결을 해제하세요"
+    },
+    "ai_assistants": {
+      "title": "AI 어시스턴트",
+      "description": "Astro를 Claude, ChatGPT, Cursor, VS Code 등 AI 어시스턴트에 연결하고 채팅으로 서버 설정을 관리하세요"
+    },
+    "authorize": {
+      "title": "앱 승인"
     }
   },
   "home": {
@@ -960,6 +973,56 @@
       "need_interface": "비공개 텍스트 채팅 메시지로 사용하려면 먼저 인터페이스를 만들어야 해요",
       "no_interface": "인터페이스 없음"
     }
+  },
+  "connected_apps": {
+    "title": "연결된 앱",
+    "subtitle": "Astro에 연결한 AI 어시스턴트예요. 내가 관리하는 서버의 Astro 설정에 접근할 수 있어요",
+    "scopes": {
+      "guilds_read": "서버 설정 읽기",
+      "guilds_write": "서버 설정 변경"
+    },
+    "connected_on": "{date}에 연결됨",
+    "last_used": "마지막 사용: {date}",
+    "never_used": "사용 기록 없음",
+    "disconnect": "연결 해제",
+    "disconnect_confirm_title": "{name}의 연결을 해제할까요?",
+    "disconnect_confirm_description": "앱이 즉시 Astro 설정에 접근할 수 없게 돼요. 언제든지 AI 어시스턴트에서 다시 연결할 수 있어요.",
+    "disconnect_error": "앱 연결을 해제하지 못했어요. 나중에 다시 시도해 주세요",
+    "none": "연결된 앱이 없어요",
+    "none_description": "AI 어시스턴트를 Astro에 연결하면 여기에 표시돼요"
+  },
+  "authorize": {
+    "title": "{name}을(를) 승인할까요?",
+    "subtitle": "이 앱이 Astro 계정에 접근하려고 해요",
+    "client_from": "{host}의 앱",
+    "write_description": "대시보드에서처럼 내가 관리하는 서버의 설정을 읽고 변경할 수 있는 권한을 요청해요.",
+    "read_description": "내가 관리하는 서버의 설정을 읽을 수 있지만 변경할 수는 없어요.",
+    "access_write": "설정 읽기 및 변경",
+    "access_read": "설정 읽기만",
+    "trust_warning": "신뢰하는 앱에서 직접 시작한 경우에만 계속하세요. 언제든지 연결된 앱에서 연결을 해제할 수 있어요.",
+    "allow": "허용",
+    "deny": "거부",
+    "not_found": "이 승인 요청이 유효하지 않거나 만료되었어요. AI 어시스턴트에서 다시 시작해 주세요.",
+    "other_account": "이 승인 요청은 다른 Discord 계정으로 시작되었어요. AI 어시스턴트에서 다시 시작해 주세요.",
+    "answer_error": "문제가 발생했어요. 다시 시도해 주세요"
+  },
+  "ai_assistants": {
+    "title": "AI 어시스턴트",
+    "subtitle": "Astro를 AI 어시스턴트에 연결하고 채팅으로 서버 설정을 관리하세요",
+    "url_title": "Astro MCP URL",
+    "url_description": "MCP 커넥터를 지원하는 AI 어시스턴트에 이 URL을 붙여넣은 다음 Discord로 로그인해 접근을 승인하세요",
+    "copy": "복사",
+    "copied": "복사됨!",
+    "claude_steps": "Settings → Connectors를 열고 \"Add custom connector\"를 클릭한 뒤, 이름을 Astro로 지정하고 위의 URL을 붙여넣은 다음 Connect를 클릭하세요.",
+    "chatgpt_steps": "Settings → Apps & Connectors → Advanced settings를 열고 개발자 모드를 켠 뒤, \"Create\"를 클릭하고 이름을 Astro로 지정한 다음 위의 URL을 붙여넣고 Connect를 클릭하세요.",
+    "open_directory": "디렉터리에서 열기",
+    "claude_code_plugin": "플러그인을 설치하면 커넥터와 Astro 스킬이 추가돼요:",
+    "claude_code_mcp": "또는 커넥터만 추가하세요:",
+    "editors_description": "클릭 한 번으로 커넥터를 설치하세요:",
+    "install_in": "{app}에 설치",
+    "other_title": "기타 에이전트",
+    "other_description": "위의 URL을 원격 MCP 서버로 사용하고, Astro 스킬을 추가해 에이전트에게 Astro 설정 방법을 알려 주세요.",
+    "see_skills": "GitHub에서 스킬 보기"
   },
   "articles": {
     "title": "아티클",

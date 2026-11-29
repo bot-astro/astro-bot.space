@@ -11,6 +11,8 @@
     "logout": "Sair",
     "login": "Entrar",
     "logged_in_as": "Conectado como {username}",
+    "connected_apps": "Aplicativos conectados",
+    "ai_assistants": "Assistentes de IA",
     "articles": "Artigos"
   },
   "footer": {
@@ -124,6 +126,17 @@
     "articles": {
       "title": "Artigos",
       "description": "Artigos sobre o bot do Discord Astro e canais de voz temporários: tutoriais e dicas para admins de servidores do Discord."
+    },
+    "connected_apps": {
+      "title": "Aplicativos conectados",
+      "description": "Veja e desconecte os assistentes de IA que podem acessar suas configurações do Astro"
+    },
+    "ai_assistants": {
+      "title": "Assistentes de IA",
+      "description": "Conecte o Astro ao Claude, ChatGPT, Cursor, VS Code e outros assistentes de IA e gerencie as configurações do seu servidor conversando"
+    },
+    "authorize": {
+      "title": "Autorizar aplicativo"
     }
   },
   "home": {
@@ -960,6 +973,56 @@
       "need_interface": "Você precisa primeiro criar uma interface para poder usá-la como mensagem do chat de texto privado",
       "no_interface": "Sem interface"
     }
+  },
+  "connected_apps": {
+    "title": "Aplicativos conectados",
+    "subtitle": "Assistentes de IA que você conectou ao Astro, eles podem acessar as configurações do Astro dos servidores que você gerencia",
+    "scopes": {
+      "guilds_read": "Ver configurações do servidor",
+      "guilds_write": "Alterar configurações do servidor"
+    },
+    "connected_on": "Conectado em {date}",
+    "last_used": "usado pela última vez em {date}",
+    "never_used": "nunca usado",
+    "disconnect": "Desconectar",
+    "disconnect_confirm_title": "Desconectar {name}?",
+    "disconnect_confirm_description": "O aplicativo perderá imediatamente o acesso às suas configurações do Astro. Você pode conectá-lo de novo pelo assistente de IA a qualquer momento.",
+    "disconnect_error": "Não foi possível desconectar o aplicativo, tente novamente mais tarde",
+    "none": "Nenhum aplicativo conectado",
+    "none_description": "Quando você conectar um assistente de IA ao Astro, ele aparecerá aqui"
+  },
+  "authorize": {
+    "title": "Autorizar {name}?",
+    "subtitle": "Este aplicativo quer acessar sua conta do Astro",
+    "client_from": "Aplicativo de {host}",
+    "write_description": "Ele pede para ver e alterar as configurações dos servidores que você gerencia, como você pode fazer no painel.",
+    "read_description": "Ele poderá ver as configurações dos servidores que você gerencia, mas não alterá-las.",
+    "access_write": "Ver e alterar configurações",
+    "access_read": "Apenas ver configurações",
+    "trust_warning": "Só continue se você iniciou isso a partir de um aplicativo em que confia. Você pode desconectá-lo a qualquer momento em Aplicativos conectados.",
+    "allow": "Permitir",
+    "deny": "Negar",
+    "not_found": "Esta solicitação de autorização não é válida ou expirou, comece de novo pelo seu assistente de IA.",
+    "other_account": "Esta solicitação de autorização foi iniciada com outra conta do Discord, comece de novo pelo seu assistente de IA.",
+    "answer_error": "Algo deu errado, tente novamente"
+  },
+  "ai_assistants": {
+    "title": "Assistentes de IA",
+    "subtitle": "Conecte o Astro ao seu assistente de IA e gerencie as configurações dos seus servidores conversando",
+    "url_title": "URL MCP do Astro",
+    "url_description": "Cole esta URL em qualquer assistente de IA que suporte conectores MCP e depois entre com o Discord para aprovar o acesso",
+    "copy": "Copiar",
+    "copied": "Copiado!",
+    "claude_steps": "Abra Settings → Connectors, clique em \"Add custom connector\", dê o nome Astro, cole a URL acima e clique em Connect.",
+    "chatgpt_steps": "Abra Settings → Apps & Connectors → Advanced settings e ative o modo de desenvolvedor, depois clique em \"Create\", dê o nome Astro, cole a URL acima e clique em Connect.",
+    "open_directory": "Abrir no diretório",
+    "claude_code_plugin": "Instale o plugin, ele adiciona o conector e as skills do Astro:",
+    "claude_code_mcp": "Ou adicione só o conector:",
+    "editors_description": "Instale o conector com um clique:",
+    "install_in": "Instalar no {app}",
+    "other_title": "Outros agentes",
+    "other_description": "Use a URL acima como servidor MCP remoto e adicione as skills do Astro para ensinar seu agente a configurar o Astro.",
+    "see_skills": "Ver as skills no GitHub"
   },
   "articles": {
     "title": "Artigos",

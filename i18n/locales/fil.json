@@ -11,6 +11,8 @@
     "logout": "Mag-logout",
     "login": "Mag-login",
     "logged_in_as": "Naka-login bilang {username}",
+    "connected_apps": "Mga konektadong app",
+    "ai_assistants": "Mga AI assistant",
     "articles": "Mga Artikulo"
   },
   "footer": {
@@ -124,6 +126,17 @@
     "articles": {
       "title": "Mga Artikulo",
       "description": "Mga artikulo tungkol sa Astro Discord bot at mga pansamantalang voice channel: mga how-to at tip para sa mga admin ng Discord server."
+    },
+    "connected_apps": {
+      "title": "Mga konektadong app",
+      "description": "Tingnan at i-disconnect ang mga AI assistant na may access sa mga setting mo sa Astro"
+    },
+    "ai_assistants": {
+      "title": "Mga AI assistant",
+      "description": "Ikonekta ang Astro sa Claude, ChatGPT, Cursor, VS Code at iba pang AI assistant at pamahalaan ang mga setting ng server mo sa pamamagitan ng chat"
+    },
+    "authorize": {
+      "title": "I-authorize ang app"
     }
   },
   "home": {
@@ -960,6 +973,56 @@
       "need_interface": "Kailangan mo munang gumawa ng Interface para magamit ito bilang mensahe ng pribadong text chat",
       "no_interface": "Walang interface"
     }
+  },
+  "connected_apps": {
+    "title": "Mga konektadong app",
+    "subtitle": "Mga AI assistant na ikinonekta mo sa Astro, may access sila sa mga setting ng Astro ng mga server na pinamamahalaan mo",
+    "scopes": {
+      "guilds_read": "Basahin ang mga setting ng server",
+      "guilds_write": "Baguhin ang mga setting ng server"
+    },
+    "connected_on": "Ikinonekta noong {date}",
+    "last_used": "huling ginamit noong {date}",
+    "never_used": "hindi pa nagagamit",
+    "disconnect": "I-disconnect",
+    "disconnect_confirm_title": "I-disconnect ang {name}?",
+    "disconnect_confirm_description": "Mawawalan agad ng access ang app sa mga setting mo sa Astro. Puwede mo itong ikonekta ulit mula sa AI assistant anumang oras.",
+    "disconnect_error": "Hindi ma-disconnect ang app, subukan ulit mamaya",
+    "none": "Walang konektadong app",
+    "none_description": "Kapag nagkonekta ka ng AI assistant sa Astro, lalabas ito rito"
+  },
+  "authorize": {
+    "title": "I-authorize ang {name}?",
+    "subtitle": "Gustong i-access ng app na ito ang Astro account mo",
+    "client_from": "App mula sa {host}",
+    "write_description": "Humihingi ito ng pahintulot na basahin at baguhin ang mga setting ng mga server na pinamamahalaan mo, gaya ng magagawa mo sa dashboard.",
+    "read_description": "Mababasa nito ang mga setting ng mga server na pinamamahalaan mo, pero hindi nito mababago ang mga ito.",
+    "access_write": "Basahin at baguhin ang mga setting",
+    "access_read": "Basahin lang ang mga setting",
+    "trust_warning": "Magpatuloy lang kung sinimulan mo ito mula sa app na pinagkakatiwalaan mo. Puwede mo itong i-disconnect anumang oras mula sa Mga konektadong app.",
+    "allow": "Payagan",
+    "deny": "Tanggihan",
+    "not_found": "Hindi valid o expired na ang authorization request na ito, magsimula ulit mula sa AI assistant mo.",
+    "other_account": "Sinimulan ang authorization request na ito gamit ang ibang Discord account, magsimula ulit mula sa AI assistant mo.",
+    "answer_error": "Nagkaproblema, subukan ulit"
+  },
+  "ai_assistants": {
+    "title": "Mga AI assistant",
+    "subtitle": "Ikonekta ang Astro sa AI assistant mo at pamahalaan ang mga setting ng mga server mo sa pamamagitan ng chat",
+    "url_title": "MCP URL ng Astro",
+    "url_description": "I-paste ang URL na ito sa kahit anong AI assistant na sumusuporta sa mga MCP connector, pagkatapos ay mag-login gamit ang Discord para aprubahan ang access",
+    "copy": "Kopyahin",
+    "copied": "Nakopya!",
+    "claude_steps": "Buksan ang Settings → Connectors, i-click ang \"Add custom connector\", pangalanan itong Astro, i-paste ang URL sa itaas at i-click ang Connect.",
+    "chatgpt_steps": "Buksan ang Settings → Apps & Connectors → Advanced settings at i-enable ang developer mode, pagkatapos ay i-click ang \"Create\", pangalanan itong Astro, i-paste ang URL sa itaas at i-click ang Connect.",
+    "open_directory": "Buksan sa directory",
+    "claude_code_plugin": "I-install ang plugin, idinadagdag nito ang connector at ang mga skill ng Astro:",
+    "claude_code_mcp": "O idagdag lang ang connector:",
+    "editors_description": "I-install ang connector sa isang click:",
+    "install_in": "I-install sa {app}",
+    "other_title": "Iba pang agent",
+    "other_description": "Gamitin ang URL sa itaas bilang remote MCP server, at idagdag ang mga skill ng Astro para maturuan ang agent mo kung paano i-configure ang Astro.",
+    "see_skills": "Tingnan ang mga skill sa GitHub"
   },
   "articles": {
     "title": "Mga Artikulo",
