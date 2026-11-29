@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { ConfigProvider } from 'radix-vue'
+
 const { locale, t } = useI18n()
 const route = useRoute()
 const { url: siteUrl } = useSiteConfig()
@@ -24,9 +26,12 @@ useHead(() => ({
 </script>
 
 <template>
-  <NuxtLayout>
-    <NuxtPage />
-  </NuxtLayout>
-  <ParticlesBG />
-  <Toaster />
+  <!-- the html scrollbar-gutter already keeps the scrollbar space while radix locks the scroll -->
+  <ConfigProvider :scroll-body="false">
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
+    <ParticlesBG />
+    <Toaster />
+  </ConfigProvider>
 </template>

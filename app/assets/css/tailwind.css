@@ -116,6 +116,8 @@
 @layer base {
   html {
     @apply bg-background text-foreground;
+    /* radix menus and dialogs hide the scrollbar while open, keeping its space avoids a layout shift (see app.vue) */
+    scrollbar-gutter: stable;
     font-family:
       Inter,
       GoNotoCurrent,
