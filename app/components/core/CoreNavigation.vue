@@ -4,8 +4,6 @@ SCROLLING ANIMATION
 */
 import { useWindowScroll } from '@vueuse/core'
 
-const { invite_from } = useInvite()
-
 // Navbar border toggling
 const navbarContainer = ref<HTMLElement | null>(null)
 const { y } = useWindowScroll()
@@ -47,14 +45,9 @@ watch(y, () => {
       <div
         class="hidden w-full items-center gap-8 whitespace-nowrap select-none lg:flex"
       >
-        <ButtonText @click="invite_from('website-nav')">
-          {{ $t('nav.add_to_server') }}
-        </ButtonText>
+        <ButtonText to="/guilds"> {{ $t('nav.dashboard') }} </ButtonText>
         <ButtonText to="/guides"> {{ $t('nav.guides') }} </ButtonText>
         <ButtonText to="/ultimate"> {{ $t('nav.ultimate') }} </ButtonText>
-        <ButtonText to="/ai-assistants">
-          {{ $t('nav.ai_assistants') }}
-        </ButtonText>
         <ButtonText to="https://github.com/bot-astro/astro" target="_blank">
           {{ $t('nav.github') }}
         </ButtonText>

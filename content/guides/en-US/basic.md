@@ -30,6 +30,11 @@ Otherwise you can also visit the [dashboard](/guilds) and you will be automatica
 Don't wanna configure everything by hand? Use the `/setup` command, or the setup button Astro sends when it joins your server.  
 Astro will create a category with a generator and an interface inside it, so temporary voice channels work right away. Then you can change the name, category, position and everything else from the [dashboard](/guilds).
 
+## Configure Astro with AI
+
+Prefer chatting over clicking? Connect Astro to Claude, ChatGPT, Cursor or any other AI agent and ask it to set up your server for you.  
+Check out the [AI agents guide](/guides/ai-agents) to connect it in a minute.
+
 ## Server requirements
 
 In order to be able to use Astro in your server you must meet these requirements:

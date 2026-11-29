@@ -30,9 +30,6 @@ const flags: Record<string, string> = {
           <ButtonText to="/guides"> {{ $t('nav.guides') }} </ButtonText>
           <ButtonText to="/articles"> {{ $t('nav.articles') }} </ButtonText>
           <ButtonText to="/ultimate"> {{ $t('nav.ultimate') }} </ButtonText>
-          <ButtonText to="/ai-assistants">
-            {{ $t('nav.ai_assistants') }}
-          </ButtonText>
           <ButtonText to="/support"> {{ $t('footer.support') }} </ButtonText>
         </div>
       </div>

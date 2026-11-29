@@ -29,6 +29,7 @@ Key facts:
 - [Interfaces](https://astro-bot.space/guides/interface): the button message members use to manage their channel
 - [Templates](https://astro-bot.space/guides/template): presets members apply to their channel
 - [Voice roles](https://astro-bot.space/guides/voice-role): roles given while in a voice channel
+- [AI agents](https://astro-bot.space/guides/ai-agents): set up Astro by chatting with Claude, ChatGPT or other AI assistants, connecting Astro's MCP server (https://mcp.astro-bot.space/mcp)
 
 ## Optional
 

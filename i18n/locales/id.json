@@ -1,6 +1,7 @@
 {
   "nav": {
     "add_to_server": "Tambahkan ke server",
+    "dashboard": "Dashboard",
     "guides": "Panduan",
     "ultimate": "Ultimate",
     "github": "GitHub",
@@ -12,7 +13,6 @@
     "login": "Masuk",
     "logged_in_as": "Masuk sebagai {username}",
     "connected_apps": "Aplikasi terhubung",
-    "ai_assistants": "Asisten AI",
     "articles": "Artikel"
   },
   "footer": {
@@ -66,6 +66,10 @@
     "guide_voice_role": {
       "title": "Panduan peran suara",
       "description": "Pelajari cara mengonfigurasi peran suara agar servermu terlihat ekstra keren"
+    },
+    "guide_ai_agents": {
+      "title": "Panduan agen AI",
+      "description": "Atur Astro di server Discord-mu cukup dengan ngobrol bareng Claude, ChatGPT, atau asisten AI lainnya"
     },
     "guides": {
       "title": "Panduan",
@@ -131,10 +135,6 @@
       "title": "Aplikasi terhubung",
       "description": "Lihat dan putuskan asisten AI yang bisa mengakses pengaturan Astro-mu"
     },
-    "ai_assistants": {
-      "title": "Asisten AI",
-      "description": "Hubungkan Astro ke Claude, ChatGPT, Cursor, VS Code, dan asisten AI lainnya, lalu kelola pengaturan servermu lewat chat"
-    },
     "authorize": {
       "title": "Otorisasi aplikasi"
     }
@@ -163,8 +163,9 @@
       "description": "Berfokus hanya pada saluran suara menjadikan Astro bot terbaik di kelasnya, coba sekarang!"
     },
     "hero": {
-      "invite": "Tambahkan ke Discord",
-      "how_it_works": "Cara kerjanya",
+      "open_dashboard": "Buka Dashboard",
+      "set_up_with_ai": "Atur dengan AI",
+      "ai_prompt": "Aku mau mengatur Astro, bot Discord untuk channel suara sementara, di server Discord-ku. Baca https://astro-bot.space/guides/ai-agents, bantu aku menghubungkan Astro denganmu kalau belum terhubung, lalu atur bersamaku langkah demi langkah.",
       "servers": "{count} server mempercayai Astro",
       "open_source": "100% open source"
     },
@@ -249,6 +250,14 @@
           "p1": "Pesan yang jelas dan mudah dibaca",
           "p2": "Tahu persis kapan terjadinya",
           "p3": "Panduan untuk memperbaiki setiap masalah"
+        },
+        "ai_chat": {
+          "label": "Agen AI",
+          "title": "Atur lewat chat",
+          "description": "Hubungkan Astro ke Claude, ChatGPT, atau agen AI lainnya, bilang apa yang kamu mau dan ia akan mengatur servermu untukmu.",
+          "p1": "Bisa dipakai dengan agen apa pun yang mendukung MCP",
+          "p2": "Akses hanya baca kalau kamu cuma butuh jawaban",
+          "p3": "Putuskan kapan saja dari Aplikasi terhubung"
         }
       },
       "try": "Coba: klik “Join to create”, lalu keluar untuk menghapus salurannya."
@@ -304,6 +313,9 @@
     },
     "voice_role": {
       "title": "Peran suara"
+    },
+    "ai_agents": {
+      "title": "Agen AI"
     }
   },
   "ultimate": {
@@ -335,6 +347,22 @@
       "owner_voice_role": "Peran suara untuk pemilik saluran",
       "creation_message": "Pesan kustom saat saluran suara dibuat",
       "fallback_generators": "Generator cadangan"
+    }
+  },
+  "ask_ai": {
+    "copied": "Prompt disalin, tempel di asisten AI-mu",
+    "more_options": "Opsi lainnya",
+    "copy": {
+      "title": "Salin prompt",
+      "description": "Tempel di asisten AI mana pun"
+    },
+    "claude": {
+      "title": "Buka di Claude",
+      "description": "Mulai chat dengan prompt ini"
+    },
+    "chatgpt": {
+      "title": "Buka di ChatGPT",
+      "description": "Mulai chat dengan prompt ini"
     }
   },
   "common": {
@@ -978,8 +1006,8 @@
     "title": "Aplikasi terhubung",
     "subtitle": "Asisten AI yang kamu hubungkan ke Astro, mereka bisa mengakses pengaturan Astro dari server yang kamu kelola",
     "scopes": {
-      "guilds_read": "Membaca pengaturan server",
-      "guilds_write": "Mengubah pengaturan server"
+      "guilds_read": "Membaca pengaturan Astro",
+      "guilds_write": "Mengubah pengaturan Astro"
     },
     "connected_on": "Terhubung pada {date}",
     "last_used": "terakhir digunakan pada {date}",
@@ -995,34 +1023,16 @@
     "title": "Otorisasi {name}?",
     "subtitle": "Aplikasi ini ingin mengakses akun Astro-mu",
     "client_from": "Aplikasi dari {host}",
-    "write_description": "Aplikasi ini meminta izin untuk membaca dan mengubah pengaturan server yang kamu kelola, seperti yang bisa kamu lakukan di dashboard.",
-    "read_description": "Aplikasi ini akan bisa membaca pengaturan server yang kamu kelola, tetapi tidak bisa mengubahnya.",
-    "access_write": "Baca dan ubah pengaturan",
-    "access_read": "Hanya baca pengaturan",
+    "write_description": "Aplikasi ini meminta izin untuk membaca dan mengubah pengaturan Astro di server yang kamu kelola, seperti yang bisa kamu lakukan di dashboard.",
+    "read_description": "Aplikasi ini akan bisa membaca pengaturan Astro di server yang kamu kelola, tetapi tidak bisa mengubahnya.",
+    "access_write": "Baca dan ubah pengaturan Astro",
+    "access_read": "Hanya baca pengaturan Astro",
     "trust_warning": "Lanjutkan hanya jika kamu memulai ini dari aplikasi yang kamu percayai. Kamu bisa memutuskannya kapan saja dari Aplikasi terhubung.",
     "allow": "Izinkan",
     "deny": "Tolak",
     "not_found": "Permintaan otorisasi ini tidak valid atau sudah kedaluwarsa, mulai lagi dari asisten AI-mu.",
     "other_account": "Permintaan otorisasi ini dimulai dengan akun Discord lain, mulai lagi dari asisten AI-mu.",
     "answer_error": "Terjadi kesalahan, coba lagi"
-  },
-  "ai_assistants": {
-    "title": "Asisten AI",
-    "subtitle": "Hubungkan Astro ke asisten AI-mu dan kelola pengaturan servermu lewat chat",
-    "url_title": "URL MCP Astro",
-    "url_description": "Tempel URL ini di asisten AI mana pun yang mendukung konektor MCP, lalu masuk dengan Discord untuk menyetujui akses",
-    "copy": "Salin",
-    "copied": "Disalin!",
-    "claude_steps": "Buka Settings → Connectors, klik \"Add custom connector\", beri nama Astro, tempel URL di atas, lalu klik Connect.",
-    "chatgpt_steps": "Buka Settings → Apps & Connectors → Advanced settings dan aktifkan mode developer, lalu klik \"Create\", beri nama Astro, tempel URL di atas, lalu klik Connect.",
-    "open_directory": "Buka di direktori",
-    "claude_code_plugin": "Pasang plugin-nya, plugin ini menambahkan konektor dan skill Astro:",
-    "claude_code_mcp": "Atau tambahkan konektornya saja:",
-    "editors_description": "Pasang konektor dengan satu klik:",
-    "install_in": "Pasang di {app}",
-    "other_title": "Agen lainnya",
-    "other_description": "Gunakan URL di atas sebagai server MCP jarak jauh, lalu tambahkan skill Astro untuk mengajari agenmu cara mengonfigurasi Astro.",
-    "see_skills": "Lihat skill di GitHub"
   },
   "articles": {
     "title": "Artikel",

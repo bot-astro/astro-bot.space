@@ -41,7 +41,7 @@ const disconnect = (grant_id: string) =>
       <span class="text-xl font-semibold">{{
         $t('connected_apps.title')
       }}</span>
-      <span class="text-secondary text-sm">{{
+      <span class="text-sm text-foreground-secondary">{{
         $t('connected_apps.subtitle')
       }}</span>
     </div>
@@ -55,75 +55,80 @@ const disconnect = (grant_id: string) =>
     >
       {{ $t('common.error_generic') }}
     </div>
-    <div
-      v-else-if="grants && grants.length > 0"
-      class="mt-4 flex w-full flex-col gap-4"
-    >
-      <div
-        v-for="grant in grants"
-        :key="grant.id"
-        class="group-setting flex flex-col justify-between gap-4 md:flex-row md:items-center"
-      >
-        <div class="flex flex-col gap-1">
-          <span class="font-semibold">{{ grant.client_name }}</span>
-          <div class="flex flex-wrap gap-2">
-            <Badge v-for="scope in grant.scopes" :key="scope">
-              {{ scope_label(scope) }}
-            </Badge>
-          </div>
-          <span class="text-secondary text-sm">
-            {{
-              $t('connected_apps.connected_on', {
-                date: new Date(grant.created_at).toLocaleDateString(locale),
-              })
-            }}
-            ·
-            {{
-              grant.last_used_at
-                ? $t('connected_apps.last_used', {
-                    date: new Date(grant.last_used_at).toLocaleDateString(
-                      locale,
-                    ),
-                  })
-                : $t('connected_apps.never_used')
-            }}
-          </span>
-        </div>
-
-        <AlertDialog>
-          <AlertDialogTrigger>
-            <ButtonDestructive :loading="revoke_grant_loading">
-              {{ $t('connected_apps.disconnect') }}
-            </ButtonDestructive>
-          </AlertDialogTrigger>
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogTitle>{{
-                $t('connected_apps.disconnect_confirm_title', {
-                  name: grant.client_name,
-                })
-              }}</AlertDialogTitle>
-              <AlertDialogDescription>
-                {{ $t('connected_apps.disconnect_confirm_description') }}
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>{{ $t('common.go_back') }}</AlertDialogCancel>
-              <AlertDialogAction
-                :destructive="true"
-                :loading="revoke_grant_loading"
-                @click="disconnect(grant.id)"
+    <div v-else-if="grants && grants.length > 0" class="w-full">
+      <div class="mt-4 flex w-full flex-col gap-4">
+        <div
+          v-for="grant in grants"
+          :key="grant.id"
+          class="group-setting flex w-full flex-col justify-between gap-4 p-4 md:flex-row md:items-center"
+        >
+          <div class="flex flex-col gap-2">
+            <span class="text-lg font-semibold">{{ grant.client_name }}</span>
+            <div class="flex flex-wrap gap-2">
+              <Badge
+                v-for="scope in grant.scopes"
+                :key="scope"
+                variant="discord"
               >
+                {{ scope_label(scope) }}
+              </Badge>
+            </div>
+            <span class="text-sm text-foreground-secondary italic">
+              {{
+                $t('connected_apps.connected_on', {
+                  date: new Date(grant.created_at).toLocaleDateString(locale),
+                })
+              }}
+              ·
+              {{
+                grant.last_used_at
+                  ? $t('connected_apps.last_used', {
+                      date: new Date(grant.last_used_at).toLocaleDateString(
+                        locale,
+                      ),
+                    })
+                  : $t('connected_apps.never_used')
+              }}
+            </span>
+          </div>
+
+          <AlertDialog>
+            <AlertDialogTrigger>
+              <ButtonDestructive :loading="revoke_grant_loading">
                 {{ $t('connected_apps.disconnect') }}
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
+              </ButtonDestructive>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>{{
+                  $t('connected_apps.disconnect_confirm_title', {
+                    name: grant.client_name,
+                  })
+                }}</AlertDialogTitle>
+                <AlertDialogDescription>
+                  {{ $t('connected_apps.disconnect_confirm_description') }}
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>{{
+                  $t('common.go_back')
+                }}</AlertDialogCancel>
+                <AlertDialogAction
+                  :destructive="true"
+                  :loading="revoke_grant_loading"
+                  @click="disconnect(grant.id)"
+                >
+                  {{ $t('connected_apps.disconnect') }}
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        </div>
       </div>
     </div>
     <div v-else class="mt-32 flex flex-col items-center gap-2 text-center">
       <span class="text-xl font-semibold">{{ $t('connected_apps.none') }}</span>
-      <span class="text-secondary text-sm">{{
+      <span class="text-sm text-foreground-secondary">{{
         $t('connected_apps.none_description')
       }}</span>
     </div>

@@ -1,6 +1,7 @@
 {
   "nav": {
     "add_to_server": "Idagdag sa server",
+    "dashboard": "Dashboard",
     "guides": "Mga Gabay",
     "ultimate": "Ultimate",
     "github": "GitHub",
@@ -12,7 +13,6 @@
     "login": "Mag-login",
     "logged_in_as": "Naka-login bilang {username}",
     "connected_apps": "Mga konektadong app",
-    "ai_assistants": "Mga AI assistant",
     "articles": "Mga Artikulo"
   },
   "footer": {
@@ -66,6 +66,10 @@
     "guide_voice_role": {
       "title": "Gabay sa voice role",
       "description": "Alamin kung paano i-configure ang voice role para maging mas astig ang itsura ng server mo"
+    },
+    "guide_ai_agents": {
+      "title": "Gabay sa mga AI agent",
+      "description": "I-set up ang Astro sa Discord server mo sa pakikipag-chat sa Claude, ChatGPT o iba pang AI assistant"
     },
     "guides": {
       "title": "Mga Gabay",
@@ -131,10 +135,6 @@
       "title": "Mga konektadong app",
       "description": "Tingnan at i-disconnect ang mga AI assistant na may access sa mga setting mo sa Astro"
     },
-    "ai_assistants": {
-      "title": "Mga AI assistant",
-      "description": "Ikonekta ang Astro sa Claude, ChatGPT, Cursor, VS Code at iba pang AI assistant at pamahalaan ang mga setting ng server mo sa pamamagitan ng chat"
-    },
     "authorize": {
       "title": "I-authorize ang app"
     }
@@ -163,8 +163,9 @@
       "description": "Ang pagtutok lang sa mga voice channel ang dahilan kung bakit ang Astro ang pinakamahusay na bot sa uri nito, subukan na ngayon!"
     },
     "hero": {
-      "invite": "Idagdag sa Discord",
-      "how_it_works": "Paano ito gumagana",
+      "open_dashboard": "Buksan ang Dashboard",
+      "set_up_with_ai": "I-set up gamit ang AI",
+      "ai_prompt": "Gusto kong i-set up ang Astro, isang Discord bot para sa mga pansamantalang voice channel, sa Discord server ko. Basahin mo ang https://astro-bot.space/guides/ai-agents, tulungan mo akong ikonekta ang Astro sa iyo kung hindi pa ito nakakonekta, tapos i-set up natin ito nang hakbang-hakbang.",
       "servers": "{count} server ang nagtitiwala sa Astro",
       "open_source": "100% open source"
     },
@@ -249,6 +250,14 @@
           "p1": "Malinaw at madaling basahing mga mensahe",
           "p2": "Alamin kung eksaktong kailan ito nangyari",
           "p3": "Mga gabay para ayusin ang bawat isyu"
+        },
+        "ai_chat": {
+          "label": "Mga AI agent",
+          "title": "I-set up sa pamamagitan ng chat",
+          "description": "Ikonekta ang Astro sa Claude, ChatGPT o iba pang AI agent, sabihin kung ano ang gusto mo at ito na ang mag-configure ng server mo.",
+          "p1": "Gumagana sa anumang agent na sumusuporta sa MCP",
+          "p2": "Read-only na access kung sagot lang ang kailangan mo",
+          "p3": "I-disconnect ito anumang oras mula sa Mga konektadong app"
         }
       },
       "try": "Subukan: i-click ang “Join to create”, tapos umalis para mabura ang channel mo."
@@ -304,6 +313,9 @@
     },
     "voice_role": {
       "title": "Mga voice role"
+    },
+    "ai_agents": {
+      "title": "Mga AI agent"
     }
   },
   "ultimate": {
@@ -335,6 +347,22 @@
       "owner_voice_role": "Voice role para sa mga may-ari ng channel",
       "creation_message": "Mga custom na mensahe sa paggawa ng voice channel",
       "fallback_generators": "Mga fallback generator"
+    }
+  },
+  "ask_ai": {
+    "copied": "Nakopya ang prompt, i-paste ito sa AI assistant mo",
+    "more_options": "Iba pang opsyon",
+    "copy": {
+      "title": "Kopyahin ang prompt",
+      "description": "I-paste ito sa kahit anong AI assistant"
+    },
+    "claude": {
+      "title": "Buksan sa Claude",
+      "description": "Magsimula ng chat gamit ang prompt na ito"
+    },
+    "chatgpt": {
+      "title": "Buksan sa ChatGPT",
+      "description": "Magsimula ng chat gamit ang prompt na ito"
     }
   },
   "common": {
@@ -978,8 +1006,8 @@
     "title": "Mga konektadong app",
     "subtitle": "Mga AI assistant na ikinonekta mo sa Astro, may access sila sa mga setting ng Astro ng mga server na pinamamahalaan mo",
     "scopes": {
-      "guilds_read": "Basahin ang mga setting ng server",
-      "guilds_write": "Baguhin ang mga setting ng server"
+      "guilds_read": "Basahin ang mga setting ng Astro",
+      "guilds_write": "Baguhin ang mga setting ng Astro"
     },
     "connected_on": "Ikinonekta noong {date}",
     "last_used": "huling ginamit noong {date}",
@@ -995,34 +1023,16 @@
     "title": "I-authorize ang {name}?",
     "subtitle": "Gustong i-access ng app na ito ang Astro account mo",
     "client_from": "App mula sa {host}",
-    "write_description": "Humihingi ito ng pahintulot na basahin at baguhin ang mga setting ng mga server na pinamamahalaan mo, gaya ng magagawa mo sa dashboard.",
-    "read_description": "Mababasa nito ang mga setting ng mga server na pinamamahalaan mo, pero hindi nito mababago ang mga ito.",
-    "access_write": "Basahin at baguhin ang mga setting",
-    "access_read": "Basahin lang ang mga setting",
+    "write_description": "Humihingi ito ng pahintulot na basahin at baguhin ang mga setting ng Astro ng mga server na pinamamahalaan mo, gaya ng magagawa mo sa dashboard.",
+    "read_description": "Mababasa nito ang mga setting ng Astro ng mga server na pinamamahalaan mo, pero hindi nito mababago ang mga ito.",
+    "access_write": "Basahin at baguhin ang mga setting ng Astro",
+    "access_read": "Basahin lang ang mga setting ng Astro",
     "trust_warning": "Magpatuloy lang kung sinimulan mo ito mula sa app na pinagkakatiwalaan mo. Puwede mo itong i-disconnect anumang oras mula sa Mga konektadong app.",
     "allow": "Payagan",
     "deny": "Tanggihan",
     "not_found": "Hindi valid o expired na ang authorization request na ito, magsimula ulit mula sa AI assistant mo.",
     "other_account": "Sinimulan ang authorization request na ito gamit ang ibang Discord account, magsimula ulit mula sa AI assistant mo.",
     "answer_error": "Nagkaproblema, subukan ulit"
-  },
-  "ai_assistants": {
-    "title": "Mga AI assistant",
-    "subtitle": "Ikonekta ang Astro sa AI assistant mo at pamahalaan ang mga setting ng mga server mo sa pamamagitan ng chat",
-    "url_title": "MCP URL ng Astro",
-    "url_description": "I-paste ang URL na ito sa kahit anong AI assistant na sumusuporta sa mga MCP connector, pagkatapos ay mag-login gamit ang Discord para aprubahan ang access",
-    "copy": "Kopyahin",
-    "copied": "Nakopya!",
-    "claude_steps": "Buksan ang Settings → Connectors, i-click ang \"Add custom connector\", pangalanan itong Astro, i-paste ang URL sa itaas at i-click ang Connect.",
-    "chatgpt_steps": "Buksan ang Settings → Apps & Connectors → Advanced settings at i-enable ang developer mode, pagkatapos ay i-click ang \"Create\", pangalanan itong Astro, i-paste ang URL sa itaas at i-click ang Connect.",
-    "open_directory": "Buksan sa directory",
-    "claude_code_plugin": "I-install ang plugin, idinadagdag nito ang connector at ang mga skill ng Astro:",
-    "claude_code_mcp": "O idagdag lang ang connector:",
-    "editors_description": "I-install ang connector sa isang click:",
-    "install_in": "I-install sa {app}",
-    "other_title": "Iba pang agent",
-    "other_description": "Gamitin ang URL sa itaas bilang remote MCP server, at idagdag ang mga skill ng Astro para maturuan ang agent mo kung paano i-configure ang Astro.",
-    "see_skills": "Tingnan ang mga skill sa GitHub"
   },
   "articles": {
     "title": "Mga Artikulo",

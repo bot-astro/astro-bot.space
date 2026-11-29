@@ -1,6 +1,7 @@
 {
   "nav": {
     "add_to_server": "Aggiungi al server",
+    "dashboard": "Dashboard",
     "guides": "Guide",
     "ultimate": "Ultimate",
     "github": "GitHub",
@@ -12,7 +13,6 @@
     "login": "Accedi",
     "logged_in_as": "Connesso come {username}",
     "connected_apps": "App collegate",
-    "ai_assistants": "Assistenti AI",
     "articles": "Articoli"
   },
   "footer": {
@@ -66,6 +66,10 @@
     "guide_voice_role": {
       "title": "Guida ai ruoli vocali",
       "description": "Scopri come configurare i ruoli vocali per rendere il tuo server ancora più curato"
+    },
+    "guide_ai_agents": {
+      "title": "Guida agli agenti AI",
+      "description": "Configura Astro sul tuo server Discord chattando con Claude, ChatGPT o qualsiasi altro assistente AI"
     },
     "guides": {
       "title": "Guide",
@@ -131,10 +135,6 @@
       "title": "App collegate",
       "description": "Vedi e scollega gli assistenti AI che possono accedere alle tue impostazioni di Astro"
     },
-    "ai_assistants": {
-      "title": "Assistenti AI",
-      "description": "Collega Astro a Claude, ChatGPT, Cursor, VS Code e altri assistenti AI e gestisci le impostazioni del tuo server chattando"
-    },
     "authorize": {
       "title": "Autorizza app"
     }
@@ -163,8 +163,9 @@
       "description": "Concentrarsi solo sui canali vocali rende Astro il miglior bot del suo genere, provalo ora!"
     },
     "hero": {
-      "invite": "Aggiungi a Discord",
-      "how_it_works": "Come funziona",
+      "open_dashboard": "Apri la dashboard",
+      "set_up_with_ai": "Configura con l'AI",
+      "ai_prompt": "Voglio configurare Astro, un bot Discord per i canali vocali temporanei, sul mio server Discord. Leggi https://astro-bot.space/guides/ai-agents, aiutami a collegare Astro a te se non è ancora collegato, poi configuralo con me passo passo.",
       "servers": "{count} server si fidano di Astro",
       "open_source": "100% open source"
     },
@@ -249,6 +250,14 @@
           "p1": "Messaggi chiari e leggibili",
           "p2": "Sai esattamente quando è successo",
           "p3": "Guide per risolvere ogni problema"
+        },
+        "ai_chat": {
+          "label": "Agenti AI",
+          "title": "Configuralo chattando",
+          "description": "Collega Astro a Claude, ChatGPT o qualsiasi altro agente AI, digli cosa vuoi e configurerà il server per te.",
+          "p1": "Funziona con qualsiasi agente che supporta MCP",
+          "p2": "Accesso in sola lettura se vuoi solo risposte",
+          "p3": "Scollegalo quando vuoi da App collegate"
         }
       },
       "try": "Prova: clicca su “Join to create”, poi esci per eliminare il tuo canale."
@@ -304,6 +313,9 @@
     },
     "voice_role": {
       "title": "Ruoli vocali"
+    },
+    "ai_agents": {
+      "title": "Agenti AI"
     }
   },
   "ultimate": {
@@ -335,6 +347,22 @@
       "owner_voice_role": "Ruolo vocale per i proprietari dei canali",
       "creation_message": "Messaggi personalizzati alla creazione del canale vocale",
       "fallback_generators": "Generatori di riserva"
+    }
+  },
+  "ask_ai": {
+    "copied": "Prompt copiato, incollalo nel tuo assistente AI",
+    "more_options": "Altre opzioni",
+    "copy": {
+      "title": "Copia prompt",
+      "description": "Incollalo in qualsiasi assistente AI"
+    },
+    "claude": {
+      "title": "Apri in Claude",
+      "description": "Inizia una chat con questo prompt"
+    },
+    "chatgpt": {
+      "title": "Apri in ChatGPT",
+      "description": "Inizia una chat con questo prompt"
     }
   },
   "common": {
@@ -978,8 +1006,8 @@
     "title": "App collegate",
     "subtitle": "Gli assistenti AI che hai collegato ad Astro, possono accedere alle impostazioni di Astro dei server che gestisci",
     "scopes": {
-      "guilds_read": "Lettura impostazioni server",
-      "guilds_write": "Modifica impostazioni server"
+      "guilds_read": "Lettura impostazioni Astro",
+      "guilds_write": "Modifica impostazioni Astro"
     },
     "connected_on": "Collegata il {date}",
     "last_used": "ultimo utilizzo il {date}",
@@ -995,34 +1023,16 @@
     "title": "Autorizzare {name}?",
     "subtitle": "Questa app vuole accedere al tuo account Astro",
     "client_from": "App di {host}",
-    "write_description": "Chiede di leggere e modificare le impostazioni dei server che gestisci, come puoi fare dalla dashboard.",
-    "read_description": "Potrà leggere le impostazioni dei server che gestisci, ma non modificarle.",
-    "access_write": "Lettura e modifica delle impostazioni",
-    "access_read": "Solo lettura delle impostazioni",
+    "write_description": "Chiede di leggere e modificare le impostazioni di Astro dei server che gestisci, come puoi fare dalla dashboard.",
+    "read_description": "Potrà leggere le impostazioni di Astro dei server che gestisci, ma non modificarle.",
+    "access_write": "Lettura e modifica delle impostazioni di Astro",
+    "access_read": "Solo lettura delle impostazioni di Astro",
     "trust_warning": "Continua solo se hai avviato tu questa richiesta da un'app di cui ti fidi. Puoi scollegarla in qualsiasi momento da App collegate.",
     "allow": "Consenti",
     "deny": "Nega",
     "not_found": "Questa richiesta di autorizzazione non è valida o è scaduta, ricomincia dal tuo assistente AI.",
     "other_account": "Questa richiesta di autorizzazione è stata avviata con un altro account Discord, ricomincia dal tuo assistente AI.",
     "answer_error": "Qualcosa è andato storto, riprova"
-  },
-  "ai_assistants": {
-    "title": "Assistenti AI",
-    "subtitle": "Collega Astro al tuo assistente AI e gestisci le impostazioni dei tuoi server chattando",
-    "url_title": "URL MCP di Astro",
-    "url_description": "Incolla questo URL in qualsiasi assistente AI che supporta i connettori MCP, poi accedi con Discord per approvare l'accesso",
-    "copy": "Copia",
-    "copied": "Copiato!",
-    "claude_steps": "Apri Settings → Connectors, clicca \"Add custom connector\", chiamalo Astro, incolla l'URL qui sopra e clicca Connect.",
-    "chatgpt_steps": "Apri Settings → Apps & Connectors → Advanced settings e attiva la modalità sviluppatore, poi clicca \"Create\", chiamalo Astro, incolla l'URL qui sopra e clicca Connect.",
-    "open_directory": "Apri nella directory",
-    "claude_code_plugin": "Installa il plugin, aggiunge il connettore e le skill di Astro:",
-    "claude_code_mcp": "Oppure aggiungi solo il connettore:",
-    "editors_description": "Installa il connettore con un clic:",
-    "install_in": "Installa in {app}",
-    "other_title": "Altri agenti",
-    "other_description": "Usa l'URL qui sopra come server MCP remoto e aggiungi le skill di Astro per insegnare al tuo agente come configurare Astro.",
-    "see_skills": "Vedi le skill su GitHub"
   },
   "articles": {
     "title": "Articoli",

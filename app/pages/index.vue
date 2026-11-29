@@ -97,14 +97,6 @@ const { gsap, ScrollTrigger, reducedMotion } = useHomeMotion()
 let lenis: Lenis | undefined
 let tick: ((time: number) => void) | undefined
 
-// the pinned stage starts when its top reaches the navigation bar height
-function scrollToDemo() {
-  const demo = document.getElementById('demo')
-  if (!demo) return
-  if (lenis) lenis.scrollTo(demo, { offset: -64 })
-  else demo.scrollIntoView({ behavior: 'smooth' })
-}
-
 onMounted(() => {
   if (reducedMotion()) return
   lenis = new Lenis()
@@ -125,7 +117,7 @@ onUnmounted(() => {
   <div
     class="flex w-full flex-col items-center gap-24 overflow-x-clip md:gap-32"
   >
-    <HomeHero @explore="scrollToDemo" />
+    <HomeHero />
     <HomeStage />
     <HomeOpenSource />
     <HomeCta />

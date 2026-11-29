@@ -1,6 +1,7 @@
 {
   "nav": {
     "add_to_server": "Add to server",
+    "dashboard": "Dashboard",
     "guides": "Guides",
     "ultimate": "Ultimate",
     "github": "GitHub",
@@ -12,7 +13,6 @@
     "login": "Login",
     "logged_in_as": "Logged in as {username}",
     "connected_apps": "Connected apps",
-    "ai_assistants": "AI assistants",
     "articles": "Articles"
   },
   "footer": {
@@ -66,6 +66,10 @@
     "guide_voice_role": {
       "title": "Voice Role guide",
       "description": "Learn how to configure voice role to make your server look extra slick"
+    },
+    "guide_ai_agents": {
+      "title": "AI agents guide",
+      "description": "Set up Astro on your Discord server by chatting with Claude, ChatGPT or any other AI assistant"
     },
     "guides": {
       "title": "Guides",
@@ -131,10 +135,6 @@
       "title": "Connected apps",
       "description": "See and disconnect the AI assistants that can access your Astro settings"
     },
-    "ai_assistants": {
-      "title": "AI assistants",
-      "description": "Connect Astro to Claude, ChatGPT, Cursor, VS Code and other AI assistants and manage your server settings by chatting"
-    },
     "authorize": {
       "title": "Authorize app"
     }
@@ -163,8 +163,9 @@
       "description": "Focusing only on voice channels makes Astro the best bot of its kind, try it now!"
     },
     "hero": {
-      "invite": "Add to Discord",
-      "how_it_works": "How it works",
+      "open_dashboard": "Open Dashboard",
+      "set_up_with_ai": "Set up with AI",
+      "ai_prompt": "I want to set up Astro, a Discord bot for temporary voice channels, on my Discord server. Read https://astro-bot.space/guides/ai-agents, help me connect Astro to you if it isn't yet, then set it up with me step by step.",
       "servers": "{count} servers trust Astro",
       "open_source": "100% open source"
     },
@@ -249,6 +250,14 @@
           "p1": "Clear, readable messages",
           "p2": "Know exactly when it happened",
           "p3": "Guides to fix each issue"
+        },
+        "ai_chat": {
+          "label": "AI agents",
+          "title": "Set it up by chatting",
+          "description": "Connect Astro to Claude, ChatGPT or any other AI agent, tell it what you want and it configures your server for you.",
+          "p1": "Works with any agent that supports MCP",
+          "p2": "Read only access if you just want answers",
+          "p3": "Disconnect it any time from Connected apps"
         }
       },
       "try": "Try it: click “Join to create”, then leave to delete your channel."
@@ -304,6 +313,9 @@
     },
     "voice_role": {
       "title": "Voice roles"
+    },
+    "ai_agents": {
+      "title": "AI agents"
     }
   },
   "ultimate": {
@@ -335,6 +347,22 @@
       "owner_voice_role": "Voice role for channel owners",
       "creation_message": "Custom messages at voice channel creation",
       "fallback_generators": "Fallback generators"
+    }
+  },
+  "ask_ai": {
+    "copied": "Prompt copied, paste it into your AI assistant",
+    "more_options": "More options",
+    "copy": {
+      "title": "Copy prompt",
+      "description": "Paste it into any AI assistant"
+    },
+    "claude": {
+      "title": "Open in Claude",
+      "description": "Start a chat with this prompt"
+    },
+    "chatgpt": {
+      "title": "Open in ChatGPT",
+      "description": "Start a chat with this prompt"
     }
   },
   "common": {
@@ -978,8 +1006,8 @@
     "title": "Connected apps",
     "subtitle": "AI assistants you connected to Astro, they can access the Astro settings of the servers you manage",
     "scopes": {
-      "guilds_read": "Read server settings",
-      "guilds_write": "Change server settings"
+      "guilds_read": "Read Astro settings",
+      "guilds_write": "Change Astro settings"
     },
     "connected_on": "Connected on {date}",
     "last_used": "last used on {date}",
@@ -995,34 +1023,16 @@
     "title": "Authorize {name}?",
     "subtitle": "This app wants to access your Astro account",
     "client_from": "App from {host}",
-    "write_description": "It asks to read and change the settings of the servers you manage, like you can in the dashboard.",
-    "read_description": "It will be able to read the settings of the servers you manage, but not change them.",
-    "access_write": "Read and change settings",
-    "access_read": "Read settings only",
+    "write_description": "It asks to read and change the Astro settings of the servers you manage, like you can in the dashboard.",
+    "read_description": "It will be able to read the Astro settings of the servers you manage, but not change them.",
+    "access_write": "Read and change Astro settings",
+    "access_read": "Read Astro settings only",
     "trust_warning": "Only continue if you started this from an app you trust. You can disconnect it at any time from Connected apps.",
     "allow": "Allow",
     "deny": "Deny",
     "not_found": "This authorization request is not valid or has expired, start again from your AI assistant.",
     "other_account": "This authorization request was started with another Discord account, start again from your AI assistant.",
     "answer_error": "Something went wrong, please try again"
-  },
-  "ai_assistants": {
-    "title": "AI assistants",
-    "subtitle": "Connect Astro to your AI assistant and manage the settings of your servers by chatting",
-    "url_title": "Astro's MCP URL",
-    "url_description": "Paste this URL in any AI assistant that supports MCP connectors, then log in with Discord to approve the access",
-    "copy": "Copy",
-    "copied": "Copied!",
-    "claude_steps": "Open Settings → Connectors, click \"Add custom connector\", name it Astro, paste the URL above and click Connect.",
-    "chatgpt_steps": "Open Settings → Apps & Connectors → Advanced settings and enable developer mode, then click \"Create\", name it Astro, paste the URL above and click Connect.",
-    "open_directory": "Open in the directory",
-    "claude_code_plugin": "Install the plugin, it adds the connector and the Astro skills:",
-    "claude_code_mcp": "Or add only the connector:",
-    "editors_description": "Install the connector in one click:",
-    "install_in": "Install in {app}",
-    "other_title": "Other agents",
-    "other_description": "Use the URL above as a remote MCP server, and add the Astro skills to teach your agent how to configure Astro.",
-    "see_skills": "See the skills on GitHub"
   },
   "articles": {
     "title": "Articles",
