@@ -1,7 +1,8 @@
 <script lang="ts" setup>
 import type { HTMLAttributes } from 'vue'
-import { ArrowUpRight, ChevronDown, Copy, MessageCircle } from 'lucide-vue-next'
+import { ArrowUpRight, ChevronDown, Copy } from 'lucide-vue-next'
 import { useToast } from '~/components/ui/toast'
+import { IconChatGPT, IconClaude } from '#components'
 
 const props = withDefaults(
   defineProps<{
@@ -25,8 +26,12 @@ const copy_prompt = async () => {
 const ai_links = computed(() => {
   const q = encodeURIComponent(props.prompt)
   return [
-    { key: 'claude', url: `https://claude.ai/new?q=${q}` },
-    { key: 'chatgpt', url: `https://chatgpt.com/?hints=search&q=${q}` },
+    { key: 'claude', icon: IconClaude, url: `https://claude.ai/new?q=${q}` },
+    {
+      key: 'chatgpt',
+      icon: IconChatGPT,
+      url: `https://chatgpt.com/?hints=search&q=${q}`,
+    },
   ]
 })
 </script>
@@ -68,7 +73,7 @@ const ai_links = computed(() => {
         class="items-start gap-3"
       >
         <a :href="link.url" target="_blank" rel="noopener noreferrer">
-          <MessageCircle class="mt-0.5 size-4 shrink-0" />
+          <component :is="link.icon" class="mt-0.5 size-4 shrink-0" />
           <div class="flex flex-col">
             <span class="flex items-center gap-1">
               {{ $t(`ask_ai.${link.key}.title`) }}
