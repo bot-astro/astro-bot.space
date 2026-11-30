@@ -1,6 +1,7 @@
 {
   "nav": {
     "add_to_server": "Idagdag sa server",
+    "dashboard": "Dashboard",
     "guides": "Mga Gabay",
     "ultimate": "Ultimate",
     "github": "GitHub",
@@ -11,6 +12,7 @@
     "logout": "Mag-logout",
     "login": "Mag-login",
     "logged_in_as": "Naka-login bilang {username}",
+    "connected_apps": "Mga konektadong app",
     "articles": "Mga Artikulo"
   },
   "footer": {
@@ -64,6 +66,10 @@
     "guide_voice_role": {
       "title": "Gabay sa voice role",
       "description": "Alamin kung paano i-configure ang voice role para maging mas astig ang itsura ng server mo"
+    },
+    "guide_ai_agents": {
+      "title": "Gabay sa mga AI agent",
+      "description": "I-set up ang Astro sa Discord server mo sa pakikipag-chat sa Claude, ChatGPT o iba pang AI assistant"
     },
     "guides": {
       "title": "Mga Gabay",
@@ -124,6 +130,13 @@
     "articles": {
       "title": "Mga Artikulo",
       "description": "Mga artikulo tungkol sa Astro Discord bot at mga pansamantalang voice channel: mga how-to at tip para sa mga admin ng Discord server."
+    },
+    "connected_apps": {
+      "title": "Mga konektadong app",
+      "description": "Tingnan at i-disconnect ang mga AI assistant na may access sa mga setting mo sa Astro"
+    },
+    "authorize": {
+      "title": "I-authorize ang app"
     }
   },
   "home": {
@@ -150,8 +163,8 @@
       "description": "Ang pagtutok lang sa mga voice channel ang dahilan kung bakit ang Astro ang pinakamahusay na bot sa uri nito, subukan na ngayon!"
     },
     "hero": {
-      "invite": "Idagdag sa Discord",
-      "how_it_works": "Paano ito gumagana",
+      "open_dashboard": "Buksan ang Dashboard",
+      "set_up_with_ai": "I-set up gamit ang AI",
       "servers": "{count} server ang nagtitiwala sa Astro",
       "open_source": "100% open source"
     },
@@ -236,6 +249,14 @@
           "p1": "Malinaw at madaling basahing mga mensahe",
           "p2": "Alamin kung eksaktong kailan ito nangyari",
           "p3": "Mga gabay para ayusin ang bawat isyu"
+        },
+        "ai_chat": {
+          "label": "Mga AI agent",
+          "title": "I-set up sa pamamagitan ng chat",
+          "description": "Ikonekta ang Astro sa Claude, ChatGPT o iba pang AI agent, sabihin kung ano ang gusto mo at ito na ang mag-configure ng server mo.",
+          "p1": "Gumagana sa anumang agent na sumusuporta sa MCP",
+          "p2": "Read-only na access kung sagot lang ang kailangan mo",
+          "p3": "I-disconnect ito anumang oras mula sa Mga konektadong app"
         }
       },
       "try": "Subukan: i-click ang “Join to create”, tapos umalis para mabura ang channel mo."
@@ -291,6 +312,9 @@
     },
     "voice_role": {
       "title": "Mga voice role"
+    },
+    "ai_agents": {
+      "title": "Mga AI agent"
     }
   },
   "ultimate": {
@@ -322,6 +346,23 @@
       "owner_voice_role": "Voice role para sa mga may-ari ng channel",
       "creation_message": "Mga custom na mensahe sa paggawa ng voice channel",
       "fallback_generators": "Mga fallback generator"
+    }
+  },
+  "ask_ai": {
+    "label": "Magtanong sa AI",
+    "prompt": "Gusto kong i-set up ang Astro, isang Discord bot para sa mga pansamantalang voice channel, sa Discord server ko. Basahin mo ang https://astro-bot.space/guides/ai-agents, tulungan mo akong ikonekta ang Astro sa iyo kung hindi pa ito nakakonekta, tapos i-set up natin ito nang hakbang-hakbang.",
+    "copied": "Nakopya ang prompt, i-paste ito sa AI assistant mo",
+    "copy": {
+      "title": "Kopyahin ang prompt",
+      "description": "I-paste ito sa kahit anong AI assistant"
+    },
+    "claude": {
+      "title": "Buksan sa Claude",
+      "description": "Magsimula ng chat gamit ang prompt na ito"
+    },
+    "chatgpt": {
+      "title": "Buksan sa ChatGPT",
+      "description": "Magsimula ng chat gamit ang prompt na ito"
     }
   },
   "common": {
@@ -960,6 +1001,38 @@
       "need_interface": "Kailangan mo munang gumawa ng Interface para magamit ito bilang mensahe ng pribadong text chat",
       "no_interface": "Walang interface"
     }
+  },
+  "connected_apps": {
+    "title": "Mga konektadong app",
+    "subtitle": "Mga AI assistant na ikinonekta mo sa Astro, may access sila sa mga setting ng Astro ng mga server na pinamamahalaan mo",
+    "scopes": {
+      "guilds_read": "Basahin ang mga setting ng Astro",
+      "guilds_write": "Baguhin ang mga setting ng Astro"
+    },
+    "connected_on": "Ikinonekta noong {date}",
+    "last_used": "huling ginamit noong {date}",
+    "never_used": "hindi pa nagagamit",
+    "disconnect": "I-disconnect",
+    "disconnect_confirm_title": "I-disconnect ang {name}?",
+    "disconnect_confirm_description": "Mawawalan agad ng access ang app sa mga setting mo sa Astro. Puwede mo itong ikonekta ulit mula sa AI assistant anumang oras.",
+    "disconnect_error": "Hindi ma-disconnect ang app, subukan ulit mamaya",
+    "none": "Walang konektadong app",
+    "none_description": "Kapag nagkonekta ka ng AI assistant sa Astro, lalabas ito rito"
+  },
+  "authorize": {
+    "title": "I-authorize ang {name}?",
+    "subtitle": "Gustong i-access ng app na ito ang Astro account mo",
+    "client_from": "App mula sa {host}",
+    "write_description": "Humihingi ito ng pahintulot na basahin at baguhin ang mga setting ng Astro ng mga server na pinamamahalaan mo, gaya ng magagawa mo sa dashboard.",
+    "read_description": "Mababasa nito ang mga setting ng Astro ng mga server na pinamamahalaan mo, pero hindi nito mababago ang mga ito.",
+    "access_write": "Basahin at baguhin ang mga setting ng Astro",
+    "access_read": "Basahin lang ang mga setting ng Astro",
+    "trust_warning": "Magpatuloy lang kung sinimulan mo ito mula sa app na pinagkakatiwalaan mo. Puwede mo itong i-disconnect anumang oras mula sa Mga konektadong app.",
+    "allow": "Payagan",
+    "deny": "Tanggihan",
+    "not_found": "Hindi valid o expired na ang authorization request na ito, magsimula ulit mula sa AI assistant mo.",
+    "other_account": "Sinimulan ang authorization request na ito gamit ang ibang Discord account, magsimula ulit mula sa AI assistant mo.",
+    "answer_error": "Nagkaproblema, subukan ulit"
   },
   "articles": {
     "title": "Mga Artikulo",

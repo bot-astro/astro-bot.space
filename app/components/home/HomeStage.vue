@@ -1,7 +1,16 @@
 <script lang="ts" setup>
 import IconVoiceRole from '~/components/icon/IconVoiceRole.vue'
 import { IconNames } from '~/constants/IconNames'
-import { ChevronDown, Gamepad2, Hash, Plus, Volume2 } from 'lucide-vue-next'
+import {
+  ArrowUp,
+  Check,
+  ChevronDown,
+  Gamepad2,
+  Hash,
+  Plus,
+  Sparkles,
+  Volume2,
+} from 'lucide-vue-next'
 
 const WORLD_W = 3000
 const WORLD_H = 1700
@@ -24,9 +33,9 @@ const DASH_GAP = 4
 const HOLD_TRIM = 2.5
 
 // share of the stage a world fills when seen from far away
-const OVERVIEW_FILL = { discord: 0.97, dash: 0.92 }
-const FOCUS_MAX_SCALE = { discord: 1, dash: 2 }
-const FOCUS_WIDTH = { discord: 0.46, dash: 0.5 }
+const OVERVIEW_FILL = { discord: 0.97, dash: 0.92, ai: 0.9 }
+const FOCUS_MAX_SCALE = { discord: 1, dash: 2, ai: 1.6 }
+const FOCUS_WIDTH = { discord: 0.46, dash: 0.5, ai: 0.5 }
 const FOCUS_HEIGHT = 0.78
 // horizontal position of the focused element, the text panel takes the other side
 const FOCUS_ANCHOR = { right: 0.32, left: 0.68 }
@@ -89,9 +98,11 @@ const steps = [
     page: 'errors',
     nav: 1,
   },
+  { id: 'ai_chat', side: 'left', interactive: false, world: 'ai' },
 ] as const
 
 const DASH_FIRST = 4
+const AI_FIRST = 8
 
 const dashNav = [
   { label: 'dashboard.sections.overview', icon: 'settings' },
@@ -217,6 +228,7 @@ const root = ref<HTMLElement | null>(null)
 const stage = ref<HTMLElement | null>(null)
 const world = ref<HTMLElement | null>(null)
 const dash = ref<HTMLElement | null>(null)
+const ai = ref<HTMLElement | null>(null)
 let mm: gsap.MatchMedia | undefined
 
 onMounted(() => {
@@ -229,15 +241,18 @@ onMounted(() => {
       const q = gsap.utils.selector(root.value!)
 
       const dashEl = dash.value!
-      const worldOf = (index: number) =>
-        steps[index]!.world === 'dash' ? dashEl : worldEl
+      const aiEl = ai.value!
+      const worlds = { discord: worldEl, dash: dashEl, ai: aiEl }
+      type World = keyof typeof worlds
+      const worldOf = (index: number) => worlds[steps[index]!.world]
 
-      const overview = (el: HTMLElement) => () => {
+      const overview = (name: World) => () => {
+        const el = worlds[name]
         const w = stageEl.clientWidth
         const h = stageEl.clientHeight
         const scale =
           Math.min(w / el.offsetWidth, h / el.offsetHeight) *
-          (el === dashEl ? OVERVIEW_FILL.dash : OVERVIEW_FILL.discord)
+          OVERVIEW_FILL[name]
         return {
           x: (w - el.offsetWidth * scale) / 2,
           y: (h - el.offsetHeight * scale) / 2,
@@ -276,8 +291,9 @@ onMounted(() => {
         }
       }
 
-      const exitUp = (el: HTMLElement) => () => {
-        const o = overview(el)()
+      const exitUp = (name: World) => () => {
+        const el = worlds[name]
+        const o = overview(name)()
         const scale = o.scale * EXIT_SCALE
         return {
           x: (stageEl.clientWidth - el.offsetWidth * scale) / 2,
@@ -286,8 +302,8 @@ onMounted(() => {
         }
       }
 
-      const enterBelow = (el: HTMLElement) => () => ({
-        ...overview(el)(),
+      const enterBelow = (name: World) => () => ({
+        ...overview(name)(),
         y: stageEl.clientHeight + ENTER_MARGIN,
       })
 
@@ -299,9 +315,11 @@ onMounted(() => {
 
       const SWAP_AT = INTRO + DASH_FIRST * STEP_LENGTH
       const DASH_AT = SWAP_AT + DASH_GAP
+      const AI_SWAP_AT = DASH_AT + (AI_FIRST - DASH_FIRST) * STEP_LENGTH - 1
+      const AI_AT = AI_SWAP_AT + DASH_GAP
       const gridEl = q('.stage-grid')
       // overview scale only changes on resize, reading it every frame forces a layout
-      const baseScale = new Map<HTMLElement, number>()
+      const baseScale = new Map<World, number>()
 
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
@@ -316,15 +334,20 @@ onMounted(() => {
         },
         onUpdate: () => {
           const time = tl.time()
-          const live = time < SWAP_AT + WORLD_SWAP ? worldEl : dashEl
+          const live: World =
+            time < SWAP_AT + WORLD_SWAP
+              ? 'discord'
+              : time < AI_SWAP_AT + WORLD_SWAP
+                ? 'dash'
+                : 'ai'
           let base = baseScale.get(live)
           if (base === undefined) {
             base = overview(live)().scale
             baseScale.set(live, base)
           }
-          const x = gsap.getProperty(live, 'x') as number
-          const y = gsap.getProperty(live, 'y') as number
-          const scale = gsap.getProperty(live, 'scale') as number
+          const x = gsap.getProperty(worlds[live], 'x') as number
+          const y = gsap.getProperty(worlds[live], 'y') as number
+          const scale = gsap.getProperty(worlds[live], 'scale') as number
           gsap.set(gridEl, {
             x: x * GRID_PARALLAX,
             y: y * GRID_PARALLAX,
@@ -345,9 +368,11 @@ onMounted(() => {
 
       steps.forEach((step, i) => {
         const t0 =
-          step.world === 'dash'
-            ? DASH_AT + (i - DASH_FIRST) * STEP_LENGTH
-            : INTRO + i * STEP_LENGTH
+          step.world === 'ai'
+            ? AI_AT + (i - AI_FIRST) * STEP_LENGTH
+            : step.world === 'dash'
+              ? DASH_AT + (i - DASH_FIRST) * STEP_LENGTH
+              : INTRO + i * STEP_LENGTH
         if (step.world === 'dash') {
           const prev = steps[i - 1]
           if (!(prev && prev.world === 'dash' && prev.page === step.page)) {
@@ -375,7 +400,7 @@ onMounted(() => {
 
         tl.fromTo(
           el,
-          lazy(overview(el)),
+          lazy(overview(step.world)),
           {
             ...lazy(() => focus(i)),
             duration: ZOOM_IN,
@@ -388,7 +413,7 @@ onMounted(() => {
           el,
           lazy(() => focus(i)),
           {
-            ...lazy(overview(el)),
+            ...lazy(overview(step.world)),
             duration: ZOOM_OUT,
             ease: 'power2.inOut',
             immediateRender: false,
@@ -432,9 +457,9 @@ onMounted(() => {
         } else {
           tl.fromTo(
             items,
-            step.id === 'dash_generator'
-              ? { autoAlpha: 0, y: 40 }
-              : { autoAlpha: 0, x: -40 },
+            step.world === 'discord'
+              ? { autoAlpha: 0, x: -40 }
+              : { autoAlpha: 0, y: 40 },
             {
               autoAlpha: 1,
               x: 0,
@@ -448,71 +473,61 @@ onMounted(() => {
         }
       })
 
-      tl.fromTo(
-        worldEl,
-        lazy(overview(worldEl)),
-        {
-          ...lazy(exitUp(worldEl)),
-          duration: WORLD_SWAP,
-          ease: 'power2.inOut',
-          immediateRender: false,
-        },
-        SWAP_AT,
-      )
-      tl.to(
-        worldEl,
-        { autoAlpha: 0, duration: 1 },
-        SWAP_AT + WORLD_SWAP_FADE_AT,
-      )
-      tl.fromTo(
-        dashEl,
-        { autoAlpha: 0, ...lazy(enterBelow(dashEl)) },
-        {
-          autoAlpha: 1,
-          ...lazy(overview(dashEl)),
-          duration: WORLD_SWAP,
-          ease: 'power2.inOut',
-        },
-        SWAP_AT,
-      )
+      const swap = (from: World, to: World | null, at: number) => {
+        tl.fromTo(
+          worlds[from],
+          lazy(overview(from)),
+          {
+            ...lazy(exitUp(from)),
+            duration: WORLD_SWAP,
+            ease: 'power2.inOut',
+            immediateRender: false,
+          },
+          at,
+        )
+        tl.to(
+          worlds[from],
+          { autoAlpha: 0, duration: 1 },
+          at + WORLD_SWAP_FADE_AT,
+        )
+        if (!to) return
+        tl.fromTo(
+          worlds[to],
+          { autoAlpha: 0, ...lazy(enterBelow(to)) },
+          {
+            autoAlpha: 1,
+            ...lazy(overview(to)),
+            duration: WORLD_SWAP,
+            ease: 'power2.inOut',
+          },
+          at,
+        )
+      }
 
-      const dashExitAt = DASH_AT + (steps.length - DASH_FIRST) * STEP_LENGTH - 1
-      tl.fromTo(
-        dashEl,
-        lazy(overview(dashEl)),
-        {
-          ...lazy(exitUp(dashEl)),
-          duration: WORLD_SWAP,
-          ease: 'power2.inOut',
-          immediateRender: false,
-        },
-        dashExitAt,
-      )
-      tl.to(
-        dashEl,
-        { autoAlpha: 0, duration: 1 },
-        dashExitAt + WORLD_SWAP_FADE_AT,
-      )
+      swap('discord', 'dash', SWAP_AT)
+      swap('dash', 'ai', AI_SWAP_AT)
+      const aiExitAt = AI_AT + (steps.length - AI_FIRST) * STEP_LENGTH - 1
+      swap('ai', null, aiExitAt)
 
       // the stage ends up empty and the next section is pulled over it, so it has to disappear
       tl.to(
         stageEl,
         { backgroundColor: 'rgba(0, 0, 0, 0)', duration: 3 },
-        dashExitAt + 0.6,
+        aiExitAt + 0.6,
       )
       tl.to(
         q('.stage-glow, .stage-grid'),
         { autoAlpha: 0, duration: 3 },
-        dashExitAt + 0.6,
+        aiExitAt + 0.6,
       )
-      tl.set(stageEl, { pointerEvents: 'none' }, dashExitAt + WORLD_SWAP)
+      tl.set(stageEl, { pointerEvents: 'none' }, aiExitAt + WORLD_SWAP)
 
       // the next section is pulled over the stage, it starts entering the viewport one screen
       // before the pin ends, so hold a bit less than one screen of scroll after the demo is gone
       tl.to(
         {},
         { duration: window.innerHeight / PX_PER_UNIT - HOLD_TRIM },
-        dashExitAt + WORLD_SWAP,
+        aiExitAt + WORLD_SWAP,
       )
 
       return () => {
@@ -1242,6 +1257,115 @@ onUnmounted(() => {
         </div>
       </div>
 
+      <!-- a generic AI chat app with Astro connected -->
+      <div
+        ref="ai"
+        class="pointer-events-none invisible absolute top-0 left-0 flex origin-top-left overflow-hidden rounded-xl border border-white/10 bg-background text-base shadow-[0_0_120px_rgba(168,85,247,0.25)] select-none"
+        :style="{ width: '1200px', height: '760px' }"
+        aria-hidden="true"
+      >
+        <div
+          class="flex w-60 shrink-0 flex-col gap-2 border-r border-border bg-background-container p-4"
+        >
+          <div
+            class="mb-4 flex items-center gap-2 rounded-md bordered px-3 py-2 text-sm"
+          >
+            <Plus class="size-4" /> New chat
+          </div>
+          <div class="rounded-md bg-background px-3 py-2 text-sm">
+            Squad channels setup
+          </div>
+          <div
+            v-for="w in ['w-36', 'w-28', 'w-40', 'w-32']"
+            :key="w"
+            class="mx-3 my-2.5 h-3 rounded bg-white/10"
+            :class="w"
+          />
+        </div>
+
+        <div class="flex flex-1 flex-col">
+          <div
+            class="flex min-h-14 items-center justify-between border-b border-border px-6 text-sm"
+          >
+            <span class="font-semibold">Squad channels setup</span>
+            <span
+              class="flex items-center gap-2 rounded-full bordered px-3 py-1 text-xs"
+            >
+              <NuxtImg
+                src="/img/logo.png"
+                class="size-4 rounded-full"
+                sizes="32px"
+                alt=""
+                loading="lazy"
+              />
+              Astro
+              <span class="size-2 rounded-full bg-[#2ecc71]" />
+            </span>
+          </div>
+
+          <div class="flex grow flex-col justify-end px-6 pb-6">
+            <div
+              data-target="ai_chat"
+              class="relative mx-auto mb-10 flex w-160 flex-col gap-6 py-4"
+            >
+              <div
+                data-reveal="ai_chat"
+                class="max-w-[85%] self-end rounded-2xl bg-background-interactive px-4 py-3"
+              >
+                Make the Squads generator in Astro Community name channels after
+                the game being played, max 5 people each
+              </div>
+
+              <div data-reveal="ai_chat" class="flex flex-col gap-2 text-sm">
+                <div
+                  v-for="call in [
+                    'Read the settings of Astro Community',
+                    'Updated the generator “Join to create a squad”',
+                  ]"
+                  :key="call"
+                  class="flex w-fit items-center gap-2 rounded-md bordered px-3 py-1.5 text-dimmed"
+                >
+                  <NuxtImg
+                    src="/img/logo.png"
+                    class="size-4 rounded-full"
+                    sizes="32px"
+                    alt=""
+                    loading="lazy"
+                  />
+                  {{ call }}
+                  <Check class="size-4 text-[#2ecc71]" />
+                </div>
+              </div>
+
+              <div data-reveal="ai_chat" class="flex gap-3">
+                <span
+                  class="flex size-8 shrink-0 items-center justify-center rounded-full bg-purple-500/20"
+                >
+                  <Sparkles class="size-4 text-purple-300" />
+                </span>
+                <p class="leading-relaxed">
+                  Done! New channels in <b>Squads</b> are now named after the
+                  game, like <b>🎯 Valorant | Nova</b>, with a limit of
+                  <b>5</b> members. Want the owner to be able to rename them?
+                </p>
+              </div>
+              <div class="stage-ring" data-ring-id="ai_chat" />
+            </div>
+
+            <div
+              class="mx-auto flex w-160 items-center justify-between rounded-2xl bordered px-4 py-3 text-dimmed"
+            >
+              Reply…
+              <span
+                class="flex size-8 items-center justify-center rounded-full bg-purple-500 text-white"
+              >
+                <ArrowUp class="size-4" />
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- explanation panels -->
       <div
         v-for="step in steps"
@@ -1333,6 +1457,15 @@ onUnmounted(() => {
           >{{ $t('home.voice_role.title') }}</span
         >
       </CoreFeatureBox>
+
+      <CoreFeatureBox
+        :title="$t('home.stage.steps.ai_chat.title')"
+        :description="$t('home.stage.steps.ai_chat.description')"
+        illustration-src="illustration/ai_chat.png"
+        :button-text="$t('meta.guide_ai_agents.title')"
+        button-to="/guides/ai-agents"
+        :reverse="false"
+      />
     </div>
   </section>
 </template>

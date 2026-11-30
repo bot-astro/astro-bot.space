@@ -2,6 +2,8 @@
 import { useToast } from '~/components/ui/toast'
 import { useUser } from '~/data/astro/query/useUser'
 
+const props = defineProps<{ asButton?: boolean }>()
+
 const { $astroApiClient } = useNuxtApp()
 const { invite_from } = useInvite()
 const { toast } = useToast()
@@ -33,11 +35,19 @@ const on_billing_clicked = async () => {
     <!-- desktop -->
     <div class="hidden lg:flex">
       <DropdownMenu v-if="user">
-        <DropdownMenuTrigger class="flex items-center gap-2">
+        <DropdownMenuTrigger
+          :class="
+            cn(
+              'flex items-center gap-2',
+              props.asButton &&
+                'group button-secondary py-1 pr-3 pl-1.5 focus-visible:ring-2 focus-visible:ring-foreground-link focus-visible:outline-none',
+            )
+          "
+        >
           <NuxtImg
             v-if="user.avatar"
             :src="discordUserAvatarUri(user.id, user.avatar)"
-            class="size-8 rounded-full"
+            :class="cn('rounded-full', props.asButton ? 'size-6' : 'size-8')"
           />
           <span>{{ user.username }}</span>
           <IconDropdown />
@@ -49,6 +59,9 @@ const on_billing_clicked = async () => {
           </DropdownMenuItem>
           <DropdownMenuItem @click="on_billing_clicked">
             {{ $t('nav.billing') }}
+          </DropdownMenuItem>
+          <DropdownMenuItem @click="navigateTo('/connected-apps')">
+            {{ $t('nav.connected_apps') }}
           </DropdownMenuItem>
           <DropdownMenuItem
             class="text-foreground-destructive"
@@ -98,6 +111,12 @@ const on_billing_clicked = async () => {
           </DropdownMenuItem>
           <DropdownMenuItem v-if="is_logged_in" @click="on_billing_clicked">
             {{ $t('nav.billing') }}
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            v-if="is_logged_in"
+            @click="navigateTo('/connected-apps')"
+          >
+            {{ $t('nav.connected_apps') }}
           </DropdownMenuItem>
           <DropdownMenuItem
             v-if="!is_logged_in"

@@ -1,11 +1,8 @@
 <script lang="ts" setup>
 import { Github } from 'lucide-vue-next'
 
-const emit = defineEmits<{ explore: [] }>()
-
 const { gsap, ScrollTrigger, reducedMotion } = useHomeMotion()
 const { serverCount, formattedServerCount } = useHomeShowcase()
-const { invite_from } = useInvite()
 
 const root = ref<HTMLElement | null>(null)
 const counter = ref<HTMLElement | null>(null)
@@ -136,18 +133,15 @@ onUnmounted(() => {
       <div
         class="hero-fade mt-8 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row"
       >
-        <ButtonStandout
-          class="w-full text-lg sm:w-auto sm:px-8"
-          @click="invite_from('website-nav')"
-        >
-          {{ $t('home.hero.invite') }}
+        <ButtonStandout class="w-full text-lg sm:w-auto sm:px-8" to="/guilds">
+          {{ $t('home.hero.open_dashboard') }}
         </ButtonStandout>
-        <ButtonSecondary
-          class="w-full justify-center py-2 text-lg sm:w-auto sm:px-8"
-          @click="emit('explore')"
-        >
-          {{ $t('home.hero.how_it_works') }}
-        </ButtonSecondary>
+        <AskAiButton
+          class="w-full text-lg sm:w-auto"
+          align="center"
+          :prompt="$t('ask_ai.prompt')"
+          :label="$t('home.hero.set_up_with_ai')"
+        />
       </div>
 
       <div

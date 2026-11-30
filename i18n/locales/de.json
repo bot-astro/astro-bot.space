@@ -1,6 +1,7 @@
 {
   "nav": {
     "add_to_server": "Zum Server hinzufügen",
+    "dashboard": "Dashboard",
     "guides": "Anleitungen",
     "ultimate": "Ultimate",
     "github": "GitHub",
@@ -11,6 +12,7 @@
     "logout": "Abmelden",
     "login": "Anmelden",
     "logged_in_as": "Angemeldet als {username}",
+    "connected_apps": "Verbundene Apps",
     "articles": "Artikel"
   },
   "footer": {
@@ -64,6 +66,10 @@
     "guide_voice_role": {
       "title": "Sprachrollen-Anleitung",
       "description": "Lerne, wie du Sprachrollen konfigurierst, damit dein Server besonders stylisch wirkt"
+    },
+    "guide_ai_agents": {
+      "title": "Anleitung für KI-Agenten",
+      "description": "Richte Astro auf deinem Discord-Server ein, indem du mit Claude, ChatGPT oder einem anderen KI-Assistenten chattest"
     },
     "guides": {
       "title": "Anleitungen",
@@ -124,6 +130,13 @@
     "articles": {
       "title": "Artikel",
       "description": "Artikel über den Astro Discord-Bot und temporäre Sprachkanäle: Anleitungen und Tipps für Admins von Discord-Servern."
+    },
+    "connected_apps": {
+      "title": "Verbundene Apps",
+      "description": "Sieh dir die KI-Assistenten an, die auf deine Astro-Einstellungen zugreifen können, und trenne sie"
+    },
+    "authorize": {
+      "title": "App autorisieren"
     }
   },
   "home": {
@@ -150,8 +163,8 @@
       "description": "Die Konzentration auf Sprachkanäle macht Astro zum besten Bot seiner Art, probiere ihn jetzt aus!"
     },
     "hero": {
-      "invite": "Zu Discord hinzufügen",
-      "how_it_works": "So funktioniert es",
+      "open_dashboard": "Dashboard öffnen",
+      "set_up_with_ai": "Mit KI einrichten",
       "servers": "{count} Server vertrauen Astro",
       "open_source": "100 % Open Source"
     },
@@ -236,6 +249,14 @@
           "p1": "Klare, lesbare Meldungen",
           "p2": "Wisse genau, wann es passiert ist",
           "p3": "Anleitungen zur Behebung jedes Problems"
+        },
+        "ai_chat": {
+          "label": "KI-Agenten",
+          "title": "Per Chat einrichten",
+          "description": "Verbinde Astro mit Claude, ChatGPT oder einem anderen KI-Agenten, sag ihm, was du willst, und er konfiguriert deinen Server für dich.",
+          "p1": "Funktioniert mit jedem Agenten, der MCP unterstützt",
+          "p2": "Nur Lesezugriff, wenn du nur Antworten willst",
+          "p3": "Jederzeit unter Verbundene Apps trennbar"
         }
       },
       "try": "Probier es aus: Klicke auf „Join to create“ und verlasse den Kanal wieder, um ihn zu löschen."
@@ -291,6 +312,9 @@
     },
     "voice_role": {
       "title": "Sprachrollen"
+    },
+    "ai_agents": {
+      "title": "KI-Agenten"
     }
   },
   "ultimate": {
@@ -322,6 +346,23 @@
       "owner_voice_role": "Sprachrolle für Kanalbesitzer",
       "creation_message": "Eigene Nachrichten bei der Erstellung von Sprachkanälen",
       "fallback_generators": "Fallback-Generatoren"
+    }
+  },
+  "ask_ai": {
+    "label": "KI fragen",
+    "prompt": "Ich möchte Astro, einen Discord-Bot für temporäre Sprachkanäle, auf meinem Discord-Server einrichten. Lies https://astro-bot.space/guides/ai-agents, hilf mir, Astro mit dir zu verbinden, falls das noch nicht passiert ist, und richte es dann Schritt für Schritt mit mir ein.",
+    "copied": "Prompt kopiert, füge ihn in deinen KI-Assistenten ein",
+    "copy": {
+      "title": "Prompt kopieren",
+      "description": "Füge ihn in einen beliebigen KI-Assistenten ein"
+    },
+    "claude": {
+      "title": "In Claude öffnen",
+      "description": "Starte einen Chat mit diesem Prompt"
+    },
+    "chatgpt": {
+      "title": "In ChatGPT öffnen",
+      "description": "Starte einen Chat mit diesem Prompt"
     }
   },
   "common": {
@@ -960,6 +1001,38 @@
       "need_interface": "Du musst zuerst ein Interface erstellen, um es als Nachricht des privaten Textchats verwenden zu können",
       "no_interface": "Kein Interface"
     }
+  },
+  "connected_apps": {
+    "title": "Verbundene Apps",
+    "subtitle": "KI-Assistenten, die du mit Astro verbunden hast, sie können auf die Astro-Einstellungen der Server zugreifen, die du verwaltest",
+    "scopes": {
+      "guilds_read": "Astro-Einstellungen lesen",
+      "guilds_write": "Astro-Einstellungen ändern"
+    },
+    "connected_on": "Verbunden am {date}",
+    "last_used": "zuletzt verwendet am {date}",
+    "never_used": "nie verwendet",
+    "disconnect": "Trennen",
+    "disconnect_confirm_title": "{name} trennen?",
+    "disconnect_confirm_description": "Die App verliert sofort den Zugriff auf deine Astro-Einstellungen. Du kannst sie jederzeit über den KI-Assistenten wieder verbinden.",
+    "disconnect_error": "Die App konnte nicht getrennt werden, versuche es später erneut",
+    "none": "Keine verbundenen Apps",
+    "none_description": "Wenn du einen KI-Assistenten mit Astro verbindest, erscheint er hier"
+  },
+  "authorize": {
+    "title": "{name} autorisieren?",
+    "subtitle": "Diese App möchte auf dein Astro-Konto zugreifen",
+    "client_from": "App von {host}",
+    "write_description": "Sie möchte die Astro-Einstellungen der Server, die du verwaltest, lesen und ändern, so wie du es im Dashboard kannst.",
+    "read_description": "Sie kann die Astro-Einstellungen der Server, die du verwaltest, lesen, aber nicht ändern.",
+    "access_write": "Astro-Einstellungen lesen und ändern",
+    "access_read": "Astro-Einstellungen nur lesen",
+    "trust_warning": "Fahre nur fort, wenn du dies über eine App gestartet hast, der du vertraust. Du kannst sie jederzeit unter Verbundene Apps trennen.",
+    "allow": "Erlauben",
+    "deny": "Ablehnen",
+    "not_found": "Diese Autorisierungsanfrage ist ungültig oder abgelaufen, starte erneut über deinen KI-Assistenten.",
+    "other_account": "Diese Autorisierungsanfrage wurde mit einem anderen Discord-Konto gestartet, starte erneut über deinen KI-Assistenten.",
+    "answer_error": "Etwas ist schiefgelaufen, bitte versuche es erneut"
   },
   "articles": {
     "title": "Artikel",

@@ -1,6 +1,7 @@
 {
   "nav": {
     "add_to_server": "Add to server",
+    "dashboard": "Dashboard",
     "guides": "Guides",
     "ultimate": "Ultimate",
     "github": "GitHub",
@@ -11,6 +12,7 @@
     "logout": "Logout",
     "login": "Login",
     "logged_in_as": "Logged in as {username}",
+    "connected_apps": "Connected apps",
     "articles": "Articles"
   },
   "footer": {
@@ -64,6 +66,10 @@
     "guide_voice_role": {
       "title": "Voice Role guide",
       "description": "Learn how to configure voice role to make your server look extra slick"
+    },
+    "guide_ai_agents": {
+      "title": "AI agents guide",
+      "description": "Set up Astro on your Discord server by chatting with Claude, ChatGPT or any other AI assistant"
     },
     "guides": {
       "title": "Guides",
@@ -124,6 +130,13 @@
     "articles": {
       "title": "Articles",
       "description": "Articles about the Astro Discord bot and temporary voice channels: how-tos and tips for Discord server admins."
+    },
+    "connected_apps": {
+      "title": "Connected apps",
+      "description": "See and disconnect the AI assistants that can access your Astro settings"
+    },
+    "authorize": {
+      "title": "Authorize app"
     }
   },
   "home": {
@@ -150,8 +163,8 @@
       "description": "Focusing only on voice channels makes Astro the best bot of its kind, try it now!"
     },
     "hero": {
-      "invite": "Add to Discord",
-      "how_it_works": "How it works",
+      "open_dashboard": "Open Dashboard",
+      "set_up_with_ai": "Set up with AI",
       "servers": "{count} servers trust Astro",
       "open_source": "100% open source"
     },
@@ -236,6 +249,14 @@
           "p1": "Clear, readable messages",
           "p2": "Know exactly when it happened",
           "p3": "Guides to fix each issue"
+        },
+        "ai_chat": {
+          "label": "AI agents",
+          "title": "Set it up by chatting",
+          "description": "Connect Astro to Claude, ChatGPT or any other AI agent, tell it what you want and it configures your server for you.",
+          "p1": "Works with any agent that supports MCP",
+          "p2": "Read only access if you just want answers",
+          "p3": "Disconnect it any time from Connected apps"
         }
       },
       "try": "Try it: click “Join to create”, then leave to delete your channel."
@@ -291,6 +312,9 @@
     },
     "voice_role": {
       "title": "Voice roles"
+    },
+    "ai_agents": {
+      "title": "AI agents"
     }
   },
   "ultimate": {
@@ -322,6 +346,23 @@
       "owner_voice_role": "Voice role for channel owners",
       "creation_message": "Custom messages at voice channel creation",
       "fallback_generators": "Fallback generators"
+    }
+  },
+  "ask_ai": {
+    "label": "Ask AI",
+    "prompt": "I want to set up Astro, a Discord bot for temporary voice channels, on my Discord server. Read https://astro-bot.space/guides/ai-agents, help me connect Astro to you if it isn't yet, then set it up with me step by step.",
+    "copied": "Prompt copied, paste it into your AI assistant",
+    "copy": {
+      "title": "Copy prompt",
+      "description": "Paste it into any AI assistant"
+    },
+    "claude": {
+      "title": "Open in Claude",
+      "description": "Start a chat with this prompt"
+    },
+    "chatgpt": {
+      "title": "Open in ChatGPT",
+      "description": "Start a chat with this prompt"
     }
   },
   "common": {
@@ -960,6 +1001,38 @@
       "need_interface": "You need to first create an Interface to be able to use it as the private text chat message",
       "no_interface": "No interface"
     }
+  },
+  "connected_apps": {
+    "title": "Connected apps",
+    "subtitle": "AI assistants you connected to Astro, they can access the Astro settings of the servers you manage",
+    "scopes": {
+      "guilds_read": "Read Astro settings",
+      "guilds_write": "Change Astro settings"
+    },
+    "connected_on": "Connected on {date}",
+    "last_used": "last used on {date}",
+    "never_used": "never used",
+    "disconnect": "Disconnect",
+    "disconnect_confirm_title": "Disconnect {name}?",
+    "disconnect_confirm_description": "The app will immediately lose access to your Astro settings. You can connect it again from the AI assistant at any time.",
+    "disconnect_error": "Couldn't disconnect the app, please try again later",
+    "none": "No connected apps",
+    "none_description": "When you connect an AI assistant to Astro, it will show up here"
+  },
+  "authorize": {
+    "title": "Authorize {name}?",
+    "subtitle": "This app wants to access your Astro account",
+    "client_from": "App from {host}",
+    "write_description": "It asks to read and change the Astro settings of the servers you manage, like you can in the dashboard.",
+    "read_description": "It will be able to read the Astro settings of the servers you manage, but not change them.",
+    "access_write": "Read and change Astro settings",
+    "access_read": "Read Astro settings only",
+    "trust_warning": "Only continue if you started this from an app you trust. You can disconnect it at any time from Connected apps.",
+    "allow": "Allow",
+    "deny": "Deny",
+    "not_found": "This authorization request is not valid or has expired, start again from your AI assistant.",
+    "other_account": "This authorization request was started with another Discord account, start again from your AI assistant.",
+    "answer_error": "Something went wrong, please try again"
   },
   "articles": {
     "title": "Articles",

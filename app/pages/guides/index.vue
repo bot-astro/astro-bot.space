@@ -46,6 +46,28 @@ useHead(() => ({
       </NuxtLink>
 
       <NuxtLink
+        to="/guides/ai-agents"
+        class="group flex w-full items-center gap-4 rounded-md bordered bg-background-container p-3 hover:bg-background-container/90"
+      >
+        <IconAgent
+          class="size-5 shrink-0 group-hover:stroke-foreground-link-standout"
+        />
+        <div class="flex flex-col">
+          <span
+            class="text-heading group-hover:text-foreground-link-standout"
+            >{{ $t('guides.ai_agents.title') }}</span
+          >
+          <span class="text-description">{{
+            $t('meta.guide_ai_agents.description')
+          }}</span>
+        </div>
+        <div class="grow" />
+        <IconDropdown
+          class="size-5 shrink-0 -rotate-90 group-hover:text-foreground-link-standout"
+        />
+      </NuxtLink>
+
+      <NuxtLink
         to="/guides/generator"
         class="group flex w-full items-center gap-4 rounded-md bordered bg-background-container p-3 hover:bg-background-container/90"
       >

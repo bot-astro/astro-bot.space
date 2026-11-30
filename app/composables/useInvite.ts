@@ -3,12 +3,12 @@ export default function useInvite() {
   return {
     invite_from: (source: string) =>
       $astroApiClient.loginViaDiscord('/guilds/{guild_id}', true, null, source),
-    invite_to_guild: (guildId: string) =>
+    invite_to_guild: (guildId: string, source: string = 'dashboard-guild') =>
       $astroApiClient.loginViaDiscord(
         `/guilds/${guildId}`,
         true,
         guildId,
-        'dashboard-guild',
+        source,
       ),
   }
 }

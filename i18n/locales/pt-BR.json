@@ -1,6 +1,7 @@
 {
   "nav": {
     "add_to_server": "Adicionar ao servidor",
+    "dashboard": "Painel",
     "guides": "Guias",
     "ultimate": "Ultimate",
     "github": "GitHub",
@@ -11,6 +12,7 @@
     "logout": "Sair",
     "login": "Entrar",
     "logged_in_as": "Conectado como {username}",
+    "connected_apps": "Aplicativos conectados",
     "articles": "Artigos"
   },
   "footer": {
@@ -64,6 +66,10 @@
     "guide_voice_role": {
       "title": "Guia de cargos de voz",
       "description": "Aprenda a configurar cargos de voz para deixar seu servidor ainda mais estiloso"
+    },
+    "guide_ai_agents": {
+      "title": "Guia de agentes de IA",
+      "description": "Configure o Astro no seu servidor do Discord conversando com o Claude, ChatGPT ou qualquer outro assistente de IA"
     },
     "guides": {
       "title": "Guias",
@@ -124,6 +130,13 @@
     "articles": {
       "title": "Artigos",
       "description": "Artigos sobre o bot do Discord Astro e canais de voz temporários: tutoriais e dicas para admins de servidores do Discord."
+    },
+    "connected_apps": {
+      "title": "Aplicativos conectados",
+      "description": "Veja e desconecte os assistentes de IA que podem acessar suas configurações do Astro"
+    },
+    "authorize": {
+      "title": "Autorizar aplicativo"
     }
   },
   "home": {
@@ -150,8 +163,8 @@
       "description": "Focar apenas em canais de voz faz do Astro o melhor bot do gênero, experimente agora!"
     },
     "hero": {
-      "invite": "Adicionar ao Discord",
-      "how_it_works": "Como funciona",
+      "open_dashboard": "Abrir painel",
+      "set_up_with_ai": "Configurar com IA",
       "servers": "{count} servidores confiam no Astro",
       "open_source": "100% open source"
     },
@@ -236,6 +249,14 @@
           "p1": "Mensagens claras e legíveis",
           "p2": "Saiba exatamente quando aconteceu",
           "p3": "Guias para resolver cada problema"
+        },
+        "ai_chat": {
+          "label": "Agentes de IA",
+          "title": "Configure conversando",
+          "description": "Conecte o Astro ao Claude, ChatGPT ou qualquer outro agente de IA, diga o que você quer e ele configura seu servidor para você.",
+          "p1": "Funciona com qualquer agente que suporte MCP",
+          "p2": "Acesso somente leitura se você só quer respostas",
+          "p3": "Desconecte quando quiser em Aplicativos conectados"
         }
       },
       "try": "Experimente: clique em “Join to create” e saia para excluir seu canal."
@@ -291,6 +312,9 @@
     },
     "voice_role": {
       "title": "Cargos de voz"
+    },
+    "ai_agents": {
+      "title": "Agentes de IA"
     }
   },
   "ultimate": {
@@ -322,6 +346,23 @@
       "owner_voice_role": "Cargo de voz para donos de canais",
       "creation_message": "Mensagens personalizadas na criação do canal de voz",
       "fallback_generators": "Geradores de reserva"
+    }
+  },
+  "ask_ai": {
+    "label": "Perguntar à IA",
+    "prompt": "Quero configurar o Astro, um bot do Discord para canais de voz temporários, no meu servidor do Discord. Leia https://astro-bot.space/guides/ai-agents, me ajude a conectar o Astro a você se ainda não estiver conectado e depois configure ele comigo passo a passo.",
+    "copied": "Prompt copiado, cole no seu assistente de IA",
+    "copy": {
+      "title": "Copiar prompt",
+      "description": "Cole em qualquer assistente de IA"
+    },
+    "claude": {
+      "title": "Abrir no Claude",
+      "description": "Comece um chat com este prompt"
+    },
+    "chatgpt": {
+      "title": "Abrir no ChatGPT",
+      "description": "Comece um chat com este prompt"
     }
   },
   "common": {
@@ -960,6 +1001,38 @@
       "need_interface": "Você precisa primeiro criar uma interface para poder usá-la como mensagem do chat de texto privado",
       "no_interface": "Sem interface"
     }
+  },
+  "connected_apps": {
+    "title": "Aplicativos conectados",
+    "subtitle": "Assistentes de IA que você conectou ao Astro, eles podem acessar as configurações do Astro dos servidores que você gerencia",
+    "scopes": {
+      "guilds_read": "Ver configurações do Astro",
+      "guilds_write": "Alterar configurações do Astro"
+    },
+    "connected_on": "Conectado em {date}",
+    "last_used": "usado pela última vez em {date}",
+    "never_used": "nunca usado",
+    "disconnect": "Desconectar",
+    "disconnect_confirm_title": "Desconectar {name}?",
+    "disconnect_confirm_description": "O aplicativo perderá imediatamente o acesso às suas configurações do Astro. Você pode conectá-lo de novo pelo assistente de IA a qualquer momento.",
+    "disconnect_error": "Não foi possível desconectar o aplicativo, tente novamente mais tarde",
+    "none": "Nenhum aplicativo conectado",
+    "none_description": "Quando você conectar um assistente de IA ao Astro, ele aparecerá aqui"
+  },
+  "authorize": {
+    "title": "Autorizar {name}?",
+    "subtitle": "Este aplicativo quer acessar sua conta do Astro",
+    "client_from": "Aplicativo de {host}",
+    "write_description": "Ele pede para ver e alterar as configurações do Astro dos servidores que você gerencia, como você pode fazer no painel.",
+    "read_description": "Ele poderá ver as configurações do Astro dos servidores que você gerencia, mas não alterá-las.",
+    "access_write": "Ver e alterar configurações do Astro",
+    "access_read": "Apenas ver configurações do Astro",
+    "trust_warning": "Só continue se você iniciou isso a partir de um aplicativo em que confia. Você pode desconectá-lo a qualquer momento em Aplicativos conectados.",
+    "allow": "Permitir",
+    "deny": "Negar",
+    "not_found": "Esta solicitação de autorização não é válida ou expirou, comece de novo pelo seu assistente de IA.",
+    "other_account": "Esta solicitação de autorização foi iniciada com outra conta do Discord, comece de novo pelo seu assistente de IA.",
+    "answer_error": "Algo deu errado, tente novamente"
   },
   "articles": {
     "title": "Artigos",
