@@ -136,12 +136,14 @@ onUnmounted(() => {
         <ButtonStandout class="w-full text-lg sm:w-auto sm:px-8" to="/guilds">
           {{ $t('home.hero.open_dashboard') }}
         </ButtonStandout>
+        <!-- Hidden until Astro is verified on Claude and ChatGPT
         <AskAiButton
           class="w-full text-lg sm:w-auto"
           align="center"
           :prompt="$t('ask_ai.prompt')"
           :label="$t('home.hero.set_up_with_ai')"
         />
+        -->
       </div>
 
       <div
