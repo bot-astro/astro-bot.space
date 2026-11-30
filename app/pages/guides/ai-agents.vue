@@ -26,7 +26,7 @@ const { data: page } = await useGuideContent('ai-agents')
 </script>
 
 <template>
-  <div v-if="page">
+  <div v-if="page" class="prose-pre:break-words prose-pre:whitespace-pre-wrap">
     <!-- Post title -->
     <div class="mb-4 flex items-center gap-4">
       <IconBack
