@@ -43,6 +43,19 @@ Astro memerlukan izin `Administrator` secara default agar berfungsi dan memastik
 
 Jika kamu memiliki server profesional dan tidak dapat memberikan izin itu ke Astro karena alasan keamanan, kamu dapat menonaktifkan persyaratan ini lewat tombol yang tersedia di dashboard
 ![tombol izin administrator](/guides/admin_permissions.png 'Tombol izin administrator')
+
+### Mengonfigurasi Astro tanpa Administrator
+
+- Astro tidak dapat menangani saluran mana pun yang izin `Kelola izin`-nya diatur ke ❌ atau ✅ untuknya.
+- Izin apa pun, di saluran yang perlu dikelola Astro, yang diatur ke ❌ atau ✅ juga harus diizinkan untuk Astro di perannya pada pengaturan server.
+- Bahkan Astro pun tidak boleh memiliki izin `Kelola izin` di saluran mana pun.
+
+#### Mengapa ini begitu rumit?
+
+Sejak pembaruan Discord yang dirilis pada 23/01/2021, permission overwrite pada endpoint Create Guild Channel divalidasi terhadap izin yang dimiliki bot di server, sehingga membuat saluran dengan overwrite mengharuskan bot juga memiliki izin yang diterapkan.
+
+Mengatur `Kelola peran` pada overwrite saluran hanya bisa dilakukan oleh administrator atau pengguna yang sudah memiliki `Kelola peran` sebagai overwrite di saluran tersebut. Astro membutuhkan `Kelola peran` di saluran suara sementara dan, sejak pembaruan ini, tidak bisa memberikannya kepada dirinya sendiri kecuali memiliki `Administrator`.
+
 _Kamu boleh meminta panduan di Server Dukungan terkait izin yang dibutuhkan Astro agar berfungsi, tetapi dukungan mendalam untuk hal itu tidak disediakan._
 
 ## Izin perintah

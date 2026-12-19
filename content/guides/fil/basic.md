@@ -43,6 +43,19 @@ Kailangan ng Astro ang pahintulot na `Administrator` bilang default para gumana 
 
 Kung may propesyonal kang server at hindi mo maibibigay ang pahintulot na iyon sa Astro dahil sa seguridad, maaari mong i-disable ang kinakailangang ito gamit ang toggle sa dashboard
 ![toggle ng pahintulot na admin](/guides/admin_permissions.png 'Toggle ng pahintulot na admin')
+
+### Pag-configure ng Astro nang walang Administrator
+
+- Hindi kayang hawakan ng Astro ang anumang channel kung saan ang pahintulot na `Manage Permissions` ay naka-set sa ❌ o ✅ para sa kanya.
+- Anumang pahintulot, sa mga channel na kailangang pamahalaan ng Astro, na naka-set sa ❌ o ✅ ay dapat ding payagan sa Astro sa role nito sa mga setting ng server.
+- Kahit ang Astro ay hindi dapat magkaroon ng pahintulot na `Manage Permissions` sa anumang channel.
+
+#### Bakit ito ganito kakomplikado?
+
+Mula sa isang update ng Discord na inilabas noong 23/01/2021, ang mga permission overwrite sa Create Guild Channel endpoint ay vina-validate laban sa mga pahintulot na mayroon ang bot sa server, kaya ang paggawa ng mga channel na may overwrite ay nangangailangan na taglay din ng bot ang mga pahintulot na ina-apply.
+
+Ang pag-set ng `Manage Roles` sa mga overwrite ng channel ay posible lamang para sa mga administrator o mga user na mayroon nang `Manage Roles` bilang overwrite sa channel na iyon. Kailangan ng Astro ang `Manage Roles` sa mga pansamantalang voice channel at, mula sa update na ito, hindi niya maibibigay iyon sa sarili niya maliban kung may `Administrator` siya.
+
 _Maaari kang humingi ng gabay sa Support Server tungkol sa mga pahintulot na kailangan ng Astro para gumana, pero hindi nagbibigay ng malalim na suporta para rito._
 
 ## Mga pahintulot ng command
