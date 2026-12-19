@@ -50,6 +50,18 @@ If you own a professional server and cannot give that permission to Astro for se
 ![admin permission toggle](/guides/admin_permissions.png 'Admin permission toggle')
 _You may ask for guidelines in the Support Server regarding the permissions that Astro needs in order to work, but in depth support is not provided for that._
 
+### Configuring Astro without Administrator
+
+- Astro cannot handle any channel where the `Manage Permissions` permission is set to ❌ or ✅ for it.
+- Any permission, in the channels Astro needs to manage, set to ❌ or ✅ must also be allowed to Astro in its role in the server settings.
+- Not even Astro should have `Manage Permissions` in any channel.
+
+#### Why is this so complicated?
+
+Since a Discord update released on 23/01/2021, permission overwrites in the Create Guild Channel endpoint are validated against the permissions the bot has in the guild, so creating channels with overwrites requires the bot to also have the permissions being applied.
+
+Setting `Manage Roles` in channel overwrites is only possible for administrators or users that already have it as an overwrite in that channel. Astro needs `Manage Roles` in temporary voice channels and, since this update, it cannot assign it to itself unless it has `Administrator`.
+
 ## Command permissions
 
 Remember that you can always configure who has access to Astro slash commands via Discord slash command permissions.  
