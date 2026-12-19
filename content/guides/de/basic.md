@@ -43,6 +43,19 @@ Astro benötigt standardmäßig die Berechtigung `Administrator`, um zu funktion
 
 Wenn du einen professionellen Server betreibst und Astro diese Berechtigung aus Sicherheitsgründen nicht geben kannst, kannst du diese Anforderung über den entsprechenden Schalter im Dashboard deaktivieren
 ![Schalter für Administrator-Berechtigung](/guides/admin_permissions.png 'Schalter für Administrator-Berechtigung')
+
+### Astro ohne Administrator konfigurieren
+
+- Astro kann keinen Kanal verarbeiten, in dem die Berechtigung `Berechtigungen verwalten` für ihn auf ❌ oder ✅ gesetzt ist.
+- Jede Berechtigung, die in den Kanälen, die Astro verwalten muss, auf ❌ oder ✅ gesetzt ist, muss Astro außerdem über seine Rolle in den Servereinstellungen erlaubt sein.
+- Nicht einmal Astro sollte in irgendeinem Kanal die Berechtigung `Berechtigungen verwalten` haben.
+
+#### Warum ist das so kompliziert?
+
+Seit einem Discord-Update vom 23.01.2021 werden Berechtigungsüberschreibungen (permission overwrites) im Endpunkt Create Guild Channel gegen die Berechtigungen geprüft, die der Bot auf dem Server hat. Um Kanäle mit Überschreibungen zu erstellen, muss der Bot also auch die Berechtigungen besitzen, die angewendet werden.
+
+`Rollen verwalten` in Kanal-Überschreibungen zu setzen ist nur Administratoren oder Nutzern möglich, die `Rollen verwalten` bereits als Überschreibung in diesem Kanal haben. Astro braucht `Rollen verwalten` in den temporären Sprachkanälen und kann sich diese Berechtigung seit diesem Update nicht mehr selbst geben, es sei denn, es hat `Administrator`.
+
 _Du kannst im Support-Server nach Richtlinien zu den Berechtigungen fragen, die Astro zum Funktionieren benötigt, ausführlicher Support dafür wird aber nicht angeboten._
 
 ## Befehlsberechtigungen

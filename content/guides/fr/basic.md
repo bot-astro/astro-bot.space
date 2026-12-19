@@ -43,6 +43,19 @@ Astro demande par défaut la permission `Administrateur` pour fonctionner et gar
 
 Si tu gères un serveur professionnel et que tu ne peux pas donner cette permission à Astro pour des raisons de sécurité, tu peux désactiver cette exigence avec l'interrupteur prévu dans le tableau de bord
 ![interrupteur de la permission administrateur](/guides/admin_permissions.png 'Interrupteur de la permission administrateur')
+
+### Configurer Astro sans Administrateur
+
+- Astro ne peut gérer aucun salon où la permission `Gérer les permissions` est sur ❌ ou ✅ pour lui.
+- Toute permission, dans les salons qu'Astro doit gérer, mise sur ❌ ou ✅ doit aussi être autorisée à Astro dans son rôle, dans les paramètres du serveur.
+- Astro lui-même ne devrait avoir la permission `Gérer les permissions` dans aucun salon.
+
+#### Pourquoi est-ce si compliqué ?
+
+Depuis une mise à jour de Discord publiée le 23/01/2021, les surcharges de permissions (permission overwrites) de l'endpoint Create Guild Channel sont validées par rapport aux permissions que le bot a sur le serveur : créer des salons avec des surcharges exige donc que le bot ait aussi les permissions appliquées.
+
+Définir `Gérer les rôles` dans les surcharges d'un salon n'est possible que pour les administrateurs ou les utilisateurs qui ont déjà `Gérer les rôles` en surcharge dans ce salon. Astro a besoin de `Gérer les rôles` dans les salons vocaux temporaires et, depuis cette mise à jour, il ne peut pas se l'attribuer à moins d'avoir `Administrateur`.
+
 _Tu peux demander des conseils sur le serveur d'assistance concernant les permissions dont Astro a besoin pour fonctionner, mais aucune assistance approfondie n'est fournie à ce sujet._
 
 ## Permissions des commandes

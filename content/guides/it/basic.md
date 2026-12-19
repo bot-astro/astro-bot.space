@@ -43,6 +43,19 @@ Astro richiede di default il permesso `Amministratore` per funzionare e garantir
 
 Se gestisci un server professionale e non puoi concedere quel permesso ad Astro per motivi di sicurezza, puoi disattivare questo requisito tramite l'apposito interruttore nella dashboard
 ![interruttore permesso amministratore](/guides/admin_permissions.png 'Interruttore permesso amministratore')
+
+### Configurare Astro senza Amministratore
+
+- Astro non può gestire nessun canale in cui il permesso `Gestire i permessi` è impostato su ❌ o ✅ per lui.
+- Qualsiasi permesso, nei canali che Astro deve gestire, impostato su ❌ o ✅ deve essere consentito anche ad Astro nel suo ruolo nelle impostazioni del server.
+- Nemmeno Astro dovrebbe avere il permesso `Gestire i permessi` in alcun canale.
+
+#### Perché è così complicato?
+
+Da un aggiornamento di Discord rilasciato il 23/01/2021, le sovrascritture dei permessi (permission overwrites) nell'endpoint Create Guild Channel vengono validate rispetto ai permessi che il bot ha nel server, quindi creare canali con sovrascritture richiede che il bot abbia anche i permessi che vengono applicati.
+
+Impostare `Gestire i ruoli` nelle sovrascritture di un canale è possibile solo per gli amministratori o per gli utenti che hanno già `Gestire i ruoli` come sovrascrittura in quel canale. Astro ha bisogno di `Gestire i ruoli` nei canali vocali temporanei e, da questo aggiornamento, non può assegnarselo a meno che non abbia `Amministratore`.
+
 _Puoi chiedere indicazioni nel Server di Supporto sui permessi di cui Astro ha bisogno per funzionare, ma non viene fornito supporto approfondito a riguardo._
 
 ## Permessi dei comandi
